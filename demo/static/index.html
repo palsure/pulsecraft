@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PulseCraft — Trend-Aware Content Generation</title>
+  <link rel="icon" href="/static/favicon.svg" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+          colors: {
+            surface: {
+              1: 'var(--surface-1)',
+              2: 'var(--surface-2)',
+              3: 'var(--surface-3)',
+            },
+            brand: { DEFAULT: '#6366f1', light: '#818cf8', dark: '#4f46e5' },
+            accent: '#a78bfa',
+          },
+        },
+      },
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --surface-1: #f8fafc;
+      --surface-2: #f1f5f9;
+      --surface-3: #e2e8f0;
+      --text-primary: #1e293b;
+      --text-secondary: #475569;
+      --text-muted: #94a3b8;
+      --border-main: #d1d5db;
+      --border-subtle: #e5e7eb;
+    }
+    .dark {
+      --surface-1: #0f172a;
+      --surface-2: #1e293b;
+      --surface-3: #334155;
+      --text-primary: #e2e8f0;
+      --text-secondary: #cbd5e1;
+      --text-muted: #64748b;
+      --border-main: #475569;
+      --border-subtle: #334155;
+    }
+
+    [x-cloak] { display: none !important; }
+
+    .glass {
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(0, 0, 0, 0.06);
+    }
+    .dark .glass {
+      background: rgba(30, 41, 59, 0.6);
+      border: 1px solid rgba(99, 102, 241, 0.15);
+    }
+
+    .gradient-text {
+      background: linear-gradient(135deg, #6366f1, #a78bfa, #818cf8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .glow { box-shadow: 0 0 30px rgba(99, 102, 241, 0.1); }
+    .dark .glow { box-shadow: 0 0 30px rgba(99, 102, 241, 0.15); }
+
+    .fade-in { animation: fadeIn 0.4s ease-out; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes pulse-ring { 0% { transform: scale(0.8); opacity: 1; } 100% { transform: scale(2); opacity: 0; } }
+    .loading-dot { animation: pulse-ring 1.2s ease-out infinite; }
+
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--surface-1); }
+    ::-webkit-scrollbar-thumb { background: var(--surface-3); border-radius: 3px; }
+
+    img.generated { image-rendering: auto; border-radius: 12px; }
+
+    body { color: var(--text-primary); }
+
+    .input-field {
+      background: var(--surface-3);
+      border: 1px solid var(--border-main);
+      border-radius: 0.5rem;
+      padding: 0.5rem 0.75rem;
+      font-size: 0.875rem;
+      outline: none;
+      width: 100%;
+      color: inherit;
+    }
+    .input-field:focus { box-shadow: 0 0 0 2px #6366f1; }
+
+    .text-secondary { color: var(--text-secondary); }
+    .text-muted { color: var(--text-muted); }
+    .border-theme { border-color: var(--border-main); }
+    .border-subtle { border-color: var(--border-subtle); }
+
+    .about-card {
+      background: var(--surface-3);
+      opacity: 0.8;
+      border-radius: 0.75rem;
+      padding: 1rem;
+    }
+  </style>
+</head>
+<body class="bg-surface-1 min-h-screen font-sans" x-data="pulsecraft()" x-effect="document.documentElement.classList.toggle('dark', darkMode)">
+
+  <!-- Header -->
+  <header class="sticky top-0 z-50 glass border-b border-subtle">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between">
+      <div>
+        <div class="flex items-center gap-3">
+          <h1 class="text-2xl font-extrabold gradient-text tracking-tight">PulseCraft</h1>
+          <span class="hidden sm:inline-block text-[10px] font-semibold bg-brand/20 text-brand-light px-2 py-0.5 rounded-full border border-brand/30 uppercase tracking-wider">CVPR 2026 AIMS</span>
+        </div>
+        <p class="text-[11px] text-muted mt-0.5">Trend-Aware Multimodal Content Generation for Social Media</p>
+      </div>
+      <!-- Theme toggle -->
+      <button @click="darkMode = !darkMode" class="p-2 rounded-lg hover:bg-surface-3 transition" title="Toggle theme">
+        <svg x-show="darkMode" class="w-5 h-5 text-yellow-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
+        <svg x-show="!darkMode" class="w-5 h-5 text-slate-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Tab Navigation -->
+  <nav class="max-w-7xl mx-auto px-4 sm:px-6 pt-4">
+    <div class="flex gap-1 overflow-x-auto pb-1">
+      <template x-for="(tab, i) in tabs" :key="i">
+        <button
+          @click="activeTab = i"
+          :class="activeTab === i ? 'bg-brand text-white shadow-lg shadow-brand/25' : 'text-muted hover:text-brand hover:bg-surface-3'"
+          class="px-4 py-2 text-sm font-medium rounded-lg transition-all duration-200 whitespace-nowrap"
+          x-text="tab">
+        </button>
+      </template>
+    </div>
+  </nav>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 py-6 space-y-6">
+
+    <!-- ===================== TAB 0: Trend-to-Post ===================== -->
+    <section x-show="activeTab === 0" x-cloak class="fade-in">
+      <div class="grid lg:grid-cols-[380px_1fr] gap-6">
+
+        <!-- Left: Controls -->
+        <div class="space-y-4">
+          <!-- Live Trends Card -->
+          <div class="glass rounded-2xl p-5 glow space-y-3">
+            <h3 class="text-sm font-semibold text-brand-light flex items-center gap-2">
+              <span class="w-2 h-2 bg-green-400 rounded-full loading-dot"></span> Live Trends
+            </h3>
+            <div class="flex gap-2">
+              <select x-model="trendRegion" class="input-field flex-1">
+                <template x-for="r in regions" :key="r"><option :value="r" x-text="r"></option></template>
+              </select>
+              <button @click="fetchTrends()" :disabled="loadingTrends" class="bg-brand hover:bg-brand-dark disabled:opacity-50 text-white text-sm font-medium px-4 py-2 rounded-lg transition">
+                <span x-show="!loadingTrends">Fetch</span>
+                <span x-show="loadingTrends" class="flex items-center gap-1"><svg class="animate-spin h-4 w-4" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4" fill="none"/><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"/></svg></span>
+              </button>
+            </div>
+            <div x-show="liveTrends.length > 0" class="space-y-1 max-h-48 overflow-y-auto pr-1">
+              <template x-for="(t, i) in liveTrends" :key="i">
+                <button @click="selectTrend(t)" class="w-full text-left px-3 py-2 rounded-lg text-xs hover:bg-surface-3 transition flex justify-between items-center group">
+                  <span class="truncate" x-text="t.keyword"></span>
+                  <span class="text-muted group-hover:text-brand-light text-[10px] shrink-0 ml-2" x-text="'#' + (i+1)"></span>
+                </button>
+              </template>
+            </div>
+          </div>
+
+          <!-- Config Card -->
+          <div class="glass rounded-2xl p-5 space-y-4">
+            <h3 class="text-sm font-semibold text-secondary">Generation Settings</h3>
+            <label class="block space-y-1">
+              <span class="text-xs text-muted">Trend Keyword</span>
+              <input x-model="gen.keyword" type="text" placeholder="SolarEclipse2026" class="input-field" />
+            </label>
+            <label class="block space-y-1">
+              <span class="text-xs text-muted">Popularity <span class="text-brand-light" x-text="gen.popularity"></span></span>
+              <input x-model.number="gen.popularity" type="range" min="1" max="100" class="w-full accent-brand" />
+            </label>
+            <label class="block space-y-1">
+              <span class="text-xs text-muted">Context</span>
+              <textarea x-model="gen.context" rows="2" placeholder="Brief description…" class="input-field resize-none"></textarea>
+            </label>
+            <div class="grid grid-cols-2 gap-3">
+              <label class="block space-y-1">
+                <span class="text-xs text-muted">Platform</span>
+                <select x-model="gen.platform" class="input-field">
+                  <template x-for="p in platforms" :key="p"><option :value="p" x-text="p"></option></template>
+                </select>
+              </label>
+              <label class="block space-y-1">
+                <span class="text-xs text-muted">Candidates</span>
+                <input x-model.number="gen.num_candidates" type="number" min="1" max="8" class="input-field" />
+              </label>
+            </div>
+            <label class="block space-y-1">
+              <span class="text-xs text-muted">User Intent (optional)</span>
+              <input x-model="gen.user_intent" type="text" placeholder="Focus on photography tips" class="input-field" />
+            </label>
+            <label class="block space-y-1">
+              <span class="text-xs text-muted">Seed</span>
+              <input x-model.number="gen.seed" type="number" class="input-field" />
+            </label>
+            <button @click="generate()" :disabled="loading" class="w-full bg-gradient-to-r from-brand to-accent hover:opacity-90 disabled:opacity-40 text-white font-semibold py-3 rounded-xl transition-all shadow-lg shadow-brand/20 text-sm">
+              <span x-show="!loading">Generate Post</span>
+              <span x-show="loading" class="flex items-center justify-center gap-2"><svg class="animate-spin h-4 w-4" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4" fill="none"/><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"/></svg> <span x-text="formatTime(elapsed)"></span></span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Right: Results -->
+        <div class="space-y-4">
+          <template x-if="genResult">
+            <div class="fade-in space-y-4">
+              <div class="glass rounded-2xl overflow-hidden glow">
+                <img :src="genResult.image" class="w-full generated" alt="Generated" />
+              </div>
+              <div class="glass rounded-2xl p-5 space-y-3">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-semibold text-brand-light uppercase tracking-wider">Best Post</span>
+                  <span class="bg-green-500/20 text-green-400 text-xs font-bold px-3 py-1 rounded-full" x-text="'Score: ' + genResult.engagement_score.toFixed(2)"></span>
+                </div>
+                <p class="text-sm leading-relaxed" x-text="genResult.caption"></p>
+                <div class="flex flex-wrap gap-2">
+                  <template x-for="h in genResult.hashtags" :key="h">
+                    <span class="text-xs bg-brand/15 text-brand-light px-2.5 py-1 rounded-full" x-text="h"></span>
+                  </template>
+                </div>
+              </div>
+              <div class="grid sm:grid-cols-2 gap-4">
+                <div class="glass rounded-2xl overflow-hidden"><img :src="genResult.dashboard" class="w-full" alt="Dashboard" /></div>
+                <div class="glass rounded-2xl overflow-hidden"><img :src="genResult.preview" class="w-full" alt="Preview" /></div>
+              </div>
+            </div>
+          </template>
+          <template x-if="!genResult && !loading">
+            <div class="glass rounded-2xl p-12 text-center glow">
+              <div class="text-5xl mb-4 opacity-30">✨</div>
+              <p class="text-muted text-sm">Configure a trend and click <strong class="text-brand-light">Generate Post</strong> to see results.</p>
+            </div>
+          </template>
+          <template x-if="loading">
+            <div class="glass rounded-2xl p-12 text-center glow">
+              <svg class="animate-spin h-8 w-8 mx-auto text-brand mb-4" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4" fill="none"/><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"/></svg>
+              <p class="text-muted text-sm">Generating images…</p>
+              <p class="text-brand-light text-2xl font-mono font-bold mt-3" x-text="formatTime(elapsed)"></p>
+              <p class="text-muted text-xs mt-1" x-text="'~' + (gen.num_candidates * 28) + 's estimated for ' + gen.num_candidates + ' candidate(s)'"></p>
+            </div>
+          </template>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== TAB 1: Platform Comparison ===================== -->
+    <section x-show="activeTab === 1" x-cloak class="fade-in">
+      <div class="glass rounded-2xl p-5 space-y-4 max-w-md mb-6">
+        <h3 class="text-sm font-semibold text-secondary">Same trend, five platforms</h3>
+        <input x-model="cmp.keyword" type="text" placeholder="AI_Art" class="input-field" />
+        <textarea x-model="cmp.context" rows="2" placeholder="Context…" class="input-field resize-none"></textarea>
+        <div class="flex gap-3">
+          <input x-model.number="cmp.seed" type="number" placeholder="Seed" class="input-field !w-24" />
+          <button @click="compare()" :disabled="loadingCmp" class="flex-1 bg-gradient-to-r from-brand to-accent hover:opacity-90 disabled:opacity-40 text-white font-semibold py-2.5 rounded-xl transition text-sm">
+            <span x-show="!loadingCmp">Compare Platforms</span>
+            <span x-show="loadingCmp" class="flex items-center justify-center gap-2"><svg class="animate-spin h-4 w-4" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4" fill="none"/><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"/></svg> Comparing…</span>
+          </button>
+        </div>
+      </div>
+      <template x-if="cmpResult">
+        <div class="fade-in space-y-6">
+          <div class="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+            <template x-for="p in platforms" :key="p">
+              <div class="glass rounded-2xl overflow-hidden hover:scale-[1.02] transition-transform">
+                <img :src="cmpResult.platforms[p].image" class="w-full generated" :alt="p" />
+                <div class="p-4 space-y-2">
+                  <div class="flex items-center justify-between">
+                    <span class="text-xs font-bold uppercase tracking-wider text-brand-light" x-text="p"></span>
+                    <span class="text-[10px] bg-green-500/20 text-green-400 px-2 py-0.5 rounded-full font-semibold" x-text="cmpResult.platforms[p].engagement_score.toFixed(2)"></span>
+                  </div>
+                  <p class="text-xs text-secondary line-clamp-3" x-text="cmpResult.platforms[p].caption"></p>
+                </div>
+              </div>
+            </template>
+          </div>
+          <div class="glass rounded-2xl overflow-hidden max-w-2xl mx-auto"><img :src="cmpResult.dashboard" class="w-full" alt="Dashboard" /></div>
+        </div>
+      </template>
+      <template x-if="loadingCmp">
+        <div class="glass rounded-2xl p-12 text-center glow">
+          <svg class="animate-spin h-8 w-8 mx-auto text-brand mb-4" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4" fill="none"/><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"/></svg>
+          <p class="text-muted text-sm">Generating 5 platform variations…</p>
+          <p class="text-brand-light text-2xl font-mono font-bold mt-3" x-text="formatTime(elapsed)"></p>
+          <p class="text-muted text-xs mt-1">~140s estimated (5 images × 4 steps)</p>
+        </div>
+      </template>
+    </section>
+
+    <!-- ===================== TAB 2: Engagement Explorer ===================== -->
+    <section x-show="activeTab === 2" x-cloak class="fade-in">
+      <div class="grid lg:grid-cols-[360px_1fr] gap-6">
+        <div class="glass rounded-2xl p-5 space-y-4 h-fit">
+          <h3 class="text-sm font-semibold text-secondary">Explore EPN Re-Ranking</h3>
+          <input x-model="exp.keyword" type="text" placeholder="QuantumComputing" class="input-field" />
+          <textarea x-model="exp.context" rows="2" placeholder="Context…" class="input-field resize-none"></textarea>
+          <select x-model="exp.platform" class="input-field">
+            <template x-for="p in platforms" :key="p"><option :value="p" x-text="p"></option></template>
+          </select>
+          <div class="grid grid-cols-2 gap-3">
+            <label class="space-y-1"><span class="text-xs text-muted">Candidates</span><input x-model.number="exp.num_candidates" type="number" min="2" max="8" class="input-field" /></label>
+            <label class="space-y-1"><span class="text-xs text-muted">Seed</span><input x-model.number="exp.seed" type="number" class="input-field" /></label>
+          </div>
+          <button @click="explore()" :disabled="loadingExp" class="w-full bg-gradient-to-r from-brand to-accent hover:opacity-90 disabled:opacity-40 text-white font-semibold py-2.5 rounded-xl transition text-sm">
+            <span x-show="!loadingExp">Explore</span>
+            <span x-show="loadingExp" class="flex items-center justify-center gap-2"><svg class="animate-spin h-4 w-4" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4" fill="none"/><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"/></svg></span>
+          </button>
+        </div>
+        <div>
+          <template x-if="expResult">
+            <div class="fade-in space-y-4">
+              <div class="grid sm:grid-cols-2 gap-4">
+                <div class="glass rounded-2xl overflow-hidden glow"><img :src="expResult.best_image" class="w-full generated" alt="Best" /></div>
+                <div class="glass rounded-2xl overflow-hidden"><img :src="expResult.dashboard" class="w-full" alt="Dashboard" /></div>
+              </div>
+              <div class="space-y-2">
+                <template x-for="c in expResult.candidates" :key="c.rank">
+                  <div :class="c.is_best ? 'border-brand/50 bg-brand/5' : 'border-subtle'" class="glass rounded-xl p-4 border transition">
+                    <div class="flex items-center gap-3 mb-2">
+                      <span class="text-xs font-bold text-brand-light" x-text="'#' + c.rank"></span>
+                      <span x-show="c.is_best" class="text-[10px] bg-brand/20 text-brand-light px-2 py-0.5 rounded-full font-semibold">BEST</span>
+                      <span class="ml-auto text-xs text-green-400 font-semibold" x-text="'Score: ' + c.engagement_score.toFixed(2)"></span>
+                      <span class="text-xs text-muted" x-text="'Rel: ' + c.trend_relevance.toFixed(3)"></span>
+                    </div>
+                    <p class="text-xs text-secondary" x-text="c.caption"></p>
+                    <div class="flex flex-wrap gap-1.5 mt-2">
+                      <template x-for="h in c.hashtags" :key="h"><span class="text-[10px] bg-surface-3 text-muted px-2 py-0.5 rounded-full" x-text="h"></span></template>
+                    </div>
+                  </div>
+                </template>
+              </div>
+            </div>
+          </template>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== TAB 3: About ===================== -->
+    <section x-show="activeTab === 3" x-cloak class="fade-in max-w-3xl mx-auto">
+      <div class="glass rounded-2xl p-8 space-y-6 glow">
+        <h2 class="text-xl font-bold gradient-text">Architecture</h2>
+        <div class="grid sm:grid-cols-2 gap-4 text-sm">
+          <div class="about-card space-y-1">
+            <div class="text-brand-light font-semibold text-xs">1 — Trend Encoder</div>
+            <p class="text-xs text-secondary">Aggregates live signals from Twitter/X, Google Trends, and Reddit into a 768-d trend embedding.</p>
+          </div>
+          <div class="about-card space-y-1">
+            <div class="text-brand-light font-semibold text-xs">2 — TCGM</div>
+            <p class="text-xs text-secondary">Injects trend embedding into SDXL cross-attention layers and LLaMA-3 prefix for generation.</p>
+          </div>
+          <div class="about-card space-y-1">
+            <div class="text-brand-light font-semibold text-xs">3 — MCH</div>
+            <p class="text-xs text-secondary">Aligns image and caption in CLIP space using a contrastive harmonization loss.</p>
+          </div>
+          <div class="about-card space-y-1">
+            <div class="text-brand-light font-semibold text-xs">4 — EPN</div>
+            <p class="text-xs text-secondary">Scores K=4 candidates and re-ranks to return the highest-scoring post.</p>
+          </div>
+        </div>
+        <div class="text-xs text-muted space-y-1 border-t border-subtle pt-4">
+          <p><strong class="text-secondary">Inference:</strong> 2.85 s on a single A100 GPU</p>
+          <p><strong class="text-secondary">Trainable params:</strong> 0.8 M (trend adapters + prefix projection)</p>
+          <p><strong class="text-secondary">Paper:</strong> CVPR 2026 AIMS Workshop</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== TAB 4: Trend Signal Analyzer ===================== -->
+    <section x-show="activeTab === 4" x-cloak class="fade-in">
+      <div class="grid lg:grid-cols-[360px_1fr] gap-6">
+        <div class="glass rounded-2xl p-5 space-y-4 h-fit">
+          <h3 class="text-sm font-semibold text-secondary">Trend Signal Analyzer</h3>
+          <p class="text-xs text-muted">Enter any keyword to check if it's trending on Google right now.</p>
+          <input x-model="ana.keyword" type="text" placeholder="e.g. Olympics, iPhone, Tesla" class="input-field" />
+          <div class="grid grid-cols-2 gap-3">
+            <label class="space-y-1">
+              <span class="text-xs text-muted">Platform</span>
+              <select x-model="ana.platform" class="input-field">
+                <template x-for="p in platforms" :key="p"><option :value="p" x-text="p"></option></template>
+              </select>
+            </label>
+            <label class="space-y-1">
+              <span class="text-xs text-muted">Region</span>
+              <select x-model="ana.region" class="input-field">
+                <template x-for="r in regions" :key="r"><option :value="r" x-text="r"></option></template>
+              </select>
+            </label>
+          </div>
+          <button @click="analyze()" :disabled="loadingAna" class="w-full bg-gradient-to-r from-brand to-accent hover:opacity-90 disabled:opacity-40 text-white font-semibold py-2.5 rounded-xl transition text-sm">
+            <span x-show="!loadingAna">Analyze Live Signal</span>
+            <span x-show="loadingAna" class="flex items-center justify-center gap-2"><svg class="animate-spin h-4 w-4" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4" fill="none"/><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"/></svg> Analyzing…</span>
+          </button>
+        </div>
+        <div>
+          <template x-if="anaResult">
+            <div class="fade-in space-y-4">
+              <div class="flex items-center gap-3">
+                <span :class="anaResult.is_trending ? 'bg-green-500/20 text-green-400 border-green-500/30' : 'bg-red-500/20 text-red-400 border-red-500/30'" class="text-sm font-bold px-4 py-1.5 rounded-full border" x-text="anaResult.is_trending ? '🔥 TRENDING #' + anaResult.rank : '— Not currently trending'"></span>
+                <span x-show="anaResult.traffic" class="text-xs text-muted" x-text="anaResult.traffic + ' searches'"></span>
+              </div>
+              <div class="glass rounded-2xl overflow-hidden glow max-w-lg"><img :src="anaResult.radar" class="w-full" alt="Radar" /></div>
+              <div class="glass rounded-2xl p-5 max-w-lg space-y-3">
+                <h4 class="text-xs font-semibold text-muted uppercase tracking-wider">Live Signal Scores</h4>
+                <template x-for="(label, key) in {popularity: 'Popularity', velocity: 'Velocity', context_richness: 'Context Richness', news_coverage: 'News Coverage', search_volume: 'Search Volume'}" :key="key">
+                  <div class="space-y-1">
+                    <div class="flex justify-between text-xs">
+                      <span class="text-secondary" x-text="label"></span>
+                      <span class="text-brand-light font-mono" x-text="(anaResult.scores[key] * 100).toFixed(0) + '%'"></span>
+                    </div>
+                    <div class="h-1.5 bg-surface-3 rounded-full overflow-hidden">
+                      <div class="h-full bg-gradient-to-r from-brand to-accent rounded-full transition-all duration-500" :style="'width:' + (anaResult.scores[key] * 100) + '%'"></div>
+                    </div>
+                  </div>
+                </template>
+              </div>
+              <div x-show="anaResult.news_titles.length > 0" class="glass rounded-2xl p-5 max-w-lg space-y-2">
+                <h4 class="text-xs font-semibold text-muted uppercase tracking-wider">Related News</h4>
+                <template x-for="(title, i) in anaResult.news_titles" :key="i">
+                  <p class="text-xs text-secondary pl-3 border-l-2 border-brand/30" x-text="title"></p>
+                </template>
+              </div>
+              <div x-show="anaResult.related_trends.length > 0" class="glass rounded-2xl p-5 max-w-lg space-y-2">
+                <h4 class="text-xs font-semibold text-muted uppercase tracking-wider">Related Trending Topics</h4>
+                <div class="flex flex-wrap gap-2">
+                  <template x-for="t in anaResult.related_trends" :key="t">
+                    <button @click="ana.keyword = t" class="text-xs bg-surface-3 hover:bg-brand/20 hover:text-brand-light px-3 py-1 rounded-full transition cursor-pointer text-secondary" x-text="t"></button>
+                  </template>
+                </div>
+              </div>
+            </div>
+          </template>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="text-center text-[10px] text-muted py-6">PulseCraft — CVPR 2026 AIMS Workshop Demo</footer>
+
+  <script>
+    function pulsecraft() {
+      return {
+        darkMode: localStorage.getItem('theme') !== 'light',
+
+        tabs: ['Trend-to-Post', 'Platform Comparison', 'Engagement Explorer', 'About', 'Trend Signal Analyzer'],
+        activeTab: 0,
+        platforms: ['twitter', 'instagram', 'reddit', 'tiktok', 'linkedin'],
+        regions: ['United States', 'United Kingdom', 'India', 'Canada', 'Australia', 'Germany', 'France', 'Japan', 'Brazil', 'Global'],
+        trendRegion: 'United States',
+
+        elapsed: 0,
+        _timer: null,
+
+        init() {
+          this.$watch('darkMode', v => localStorage.setItem('theme', v ? 'dark' : 'light'));
+        },
+
+        startTimer() { this.elapsed = 0; this._timer = setInterval(() => this.elapsed++, 1000); },
+        stopTimer() { clearInterval(this._timer); this._timer = null; },
+        formatTime(s) { const m = Math.floor(s / 60); const sec = s % 60; return m > 0 ? `${m}m ${sec.toString().padStart(2,'0')}s` : `${sec}s`; },
+
+        liveTrends: [],
+        loadingTrends: false,
+
+        gen: { keyword: 'SolarEclipse2026', popularity: 85, context: 'A total solar eclipse visible across North America on August 12.', platform: 'instagram', user_intent: '', num_candidates: 4, seed: 42 },
+        genResult: null,
+        loading: false,
+
+        cmp: { keyword: 'AI_Art', context: 'New generative AI tools are transforming digital art creation.', seed: 42 },
+        cmpResult: null,
+        loadingCmp: false,
+
+        exp: { keyword: 'QuantumComputing', context: 'Google announces new quantum processor.', platform: 'twitter', num_candidates: 6, seed: 42 },
+        expResult: null,
+        loadingExp: false,
+
+        ana: { keyword: 'ClimateAction', platform: 'linkedin', region: 'United States' },
+        anaResult: null,
+        loadingAna: false,
+
+        async fetchTrends() {
+          this.loadingTrends = true;
+          try {
+            const res = await fetch('/api/trends', { method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({ region: this.trendRegion }) });
+            if (!res.ok) { const e = await res.json(); throw new Error(e.detail || 'Failed'); }
+            const data = await res.json();
+            this.liveTrends = data.trends;
+          } catch (e) { alert('Could not fetch trends: ' + e.message); }
+          this.loadingTrends = false;
+        },
+
+        selectTrend(t) {
+          this.gen.keyword = t.keyword;
+          this.gen.popularity = t.popularity;
+          this.gen.context = t.context;
+        },
+
+        async generate() {
+          this.loading = true; this.genResult = null; this.startTimer();
+          try {
+            const res = await fetch('/api/generate', { method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(this.gen) });
+            if (!res.ok) { const e = await res.json(); throw new Error(e.detail || 'Failed'); }
+            this.genResult = await res.json();
+          } catch (e) { alert('Error: ' + e.message); }
+          this.stopTimer(); this.loading = false;
+        },
+
+        async compare() {
+          this.loadingCmp = true; this.cmpResult = null; this.startTimer();
+          try {
+            const res = await fetch('/api/compare', { method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(this.cmp) });
+            if (!res.ok) { const e = await res.json(); throw new Error(e.detail || 'Failed'); }
+            this.cmpResult = await res.json();
+          } catch (e) { alert('Error: ' + e.message); }
+          this.stopTimer(); this.loadingCmp = false;
+        },
+
+        async explore() {
+          this.loadingExp = true; this.expResult = null; this.startTimer();
+          try {
+            const res = await fetch('/api/explore', { method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(this.exp) });
+            if (!res.ok) { const e = await res.json(); throw new Error(e.detail || 'Failed'); }
+            this.expResult = await res.json();
+          } catch (e) { alert('Error: ' + e.message); }
+          this.stopTimer(); this.loadingExp = false;
+        },
+
+        async analyze() {
+          this.loadingAna = true; this.anaResult = null; this.startTimer();
+          try {
+            const res = await fetch('/api/analyze', { method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(this.ana) });
+            if (!res.ok) { const e = await res.json(); throw new Error(e.detail || 'Failed'); }
+            this.anaResult = await res.json();
+          } catch (e) { alert('Error: ' + e.message); }
+          this.stopTimer(); this.loadingAna = false;
+        },
+      };
+    }
+  </script>
+</body>
+</html>

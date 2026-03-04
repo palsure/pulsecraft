@@ -1,0 +1,213 @@
+\section{Proposed Method}
+\label{sec:method}
+
+PulseCraft takes live trend signals as input. It produces an image, a caption, and a hashtag set scored for predicted engagement. \Cref{fig:architecture} shows the full pipeline.
+
+\begin{figure}[t]
+  \centering
+  \resizebox{0.88\columnwidth}{!}{%
+  \begin{tikzpicture}[
+    box/.style={draw, rounded corners, minimum height=0.45cm, minimum width=1.5cm,
+                align=center, font=\scriptsize},
+    group/.style={draw, dashed, rounded corners, inner sep=5pt, fill=#1},
+    arr/.style={-{Stealth[length=2pt]}, thick},
+    lbl/.style={font=\scriptsize\bfseries, fill=white, inner sep=1.5pt},
+  ]
+
+    %% ===== TREND SOURCES =====
+    \node[box, fill=green!12] at (0, 0) (GT) {Google Trends RSS};
+    \node[box, fill=green!12] at (-2.2, 0) (TW) {Twitter/X API};
+    \node[box, fill=green!12] at (2.2, 0) (RD) {Reddit Rising};
+    \begin{scope}[on background layer]
+      \node[group=green!4, fit=(TW)(GT)(RD),
+            label={[lbl]above:Trend Sources}] (src) {};
+    \end{scope}
+
+    %% ===== (a) TREND ENCODER =====
+    \node[box, fill=blue!10] at (0, -1.3) (SA) {Signal Analysis};
+    \node[box, fill=blue!10] at (-1.1, -2.0) (ST5) {Sentence-T5};
+    \node[box, fill=blue!10] at (1.1, -2.0) (MLP) {Metadata MLP};
+    \node[box, fill=blue!18, minimum width=2.5cm] at (0, -2.7) (ADD)
+      {$\mathbf{e}_\text{tr} = \mathbf{h}_\text{sem} + \mathbf{h}_\text{meta}$};
+    \begin{scope}[on background layer]
+      \node[group=blue!4, fit=(SA)(ST5)(MLP)(ADD),
+            label={[lbl]above:(a) Trend Encoder}] (enc) {};
+    \end{scope}
+
+    %% ===== (b) TCGM =====
+    \node[box, fill=purple!10] at (-1.8, -4.5) (TA) {Trend Adapter};
+    \node[box, fill=purple!15, minimum width=2.0cm] at (-1.8, -5.1)
+      (SDXL) {Frozen SDXL / SD-Turbo};
+    \node[box, fill=purple!10] at (1.8, -4.5) (PP) {Prefix Projection};
+    \node[box, fill=purple!15] at (1.8, -5.1) (LLM) {Frozen LLaMA-3};
+    \begin{scope}[on background layer]
+      \node[group=purple!4, fit=(TA)(SDXL)(PP)(LLM),
+            label={[lbl]above:(b) TCGM}] (tcgm) {};
+    \end{scope}
+
+    %% ===== (c) MCH =====
+    \node[box, fill=teal!10] at (-1.8, -6.3) (CI) {CLIP Image Enc};
+    \node[box, fill=teal!10] at (1.8, -6.3) (CT) {CLIP Text Enc};
+    \node[box, fill=teal!15] at (0, -7.0) (NCE) {InfoNCE Loss};
+    \begin{scope}[on background layer]
+      \node[group=teal!4, fit=(CI)(CT)(NCE),
+            label={[lbl]above:(c) MCH}] (mch) {};
+    \end{scope}
+
+    %% ===== (d) EPN =====
+    \node[box, fill=red!10] at (0, -8.1) (TE) {Transformer Enc};
+    \node[box, fill=red!10] at (0, -8.7) (SH) {Score Head};
+    \begin{scope}[on background layer]
+      \node[group=red!4, fit=(TE)(SH),
+            label={[lbl]above:(d) EPN}] (epn) {};
+    \end{scope}
+
+    %% ===== OUTPUT =====
+    \node[box, fill=yellow!20] at (0, -9.5) (OUT) {\textbf{Best Post}};
+
+    %% ===== ARROWS =====
+
+    % Trend Sources -> Signal Analysis (merge 3 into 1)
+    \coordinate (srcmerge) at (0, -0.5);
+    \draw[thick] (TW.south) |- (srcmerge);
+    \draw[thick] (RD.south) |- (srcmerge);
+    \fill (srcmerge) circle (1.5pt);
+    \draw[arr] (GT.south) -- (srcmerge) -- (SA.north);
+
+    % Signal Analysis -> ST5 / MLP (split)
+    \draw[arr] (SA.south) -- ++(0,-0.08) -| (ST5.north);
+    \draw[arr] (SA.south) -- ++(0,-0.08) -| (MLP.north);
+
+    % ST5 / MLP -> e_tr (merge)
+    \coordinate (encmerge) at (0, -2.35);
+    \draw[thick] (ST5.south) |- (encmerge);
+    \draw[thick] (MLP.south) |- (encmerge);
+    \fill (encmerge) circle (1.5pt);
+    \draw[arr] (encmerge) -- (ADD.north);
+
+    % e_tr -> TCGM (split to image & text branches)
+    \coordinate (splitB) at (0, -3.4);
+    \draw[thick] (ADD.south) -- (splitB);
+    \fill (splitB) circle (1.5pt);
+    \draw[arr] (splitB) -| (TA.north);
+    \draw[arr] (splitB) -| (PP.north);
+    \node[font=\tiny, fill=white, inner sep=1pt] at (-0.9, -3.55) {image};
+    \node[font=\tiny, fill=white, inner sep=1pt] at (0.9, -3.55) {text};
+
+    % TCGM internal
+    \draw[arr] (TA) -- (SDXL);
+    \draw[arr] (PP) -- (LLM);
+
+    % TCGM -> MCH
+    \draw[arr] (SDXL) -- (CI);
+    \draw[arr] (LLM) -- (CT);
+
+    % MCH internal (converge to InfoNCE)
+    \draw[arr] (CI.south) -- ++(0,-0.1) -| ([xshift=-3pt]NCE.north);
+    \draw[arr] (CT.south) -- ++(0,-0.1) -| ([xshift=3pt]NCE.north);
+
+    % MCH -> EPN
+    \draw[arr] (NCE) -- (TE);
+
+    % Dotted arrow: e_tr -> EPN (bypass TCGM & MCH via right side)
+    \draw[arr, densely dotted] (ADD.east) -- ++(2.0,0) |- (TE.east);
+
+    % EPN internal
+    \draw[arr] (TE) -- (SH);
+
+    % EPN -> Output
+    \draw[arr] (SH) -- (OUT);
+
+  \end{tikzpicture}%
+  }
+  \caption{PulseCraft architecture with four stages: (a) Trend Encoder, (b) TCGM, (c) MCH, (d) EPN. The dotted arrow shows the trend embedding fed directly to the EPN.}
+  \label{fig:architecture}
+\end{figure}
+
+The pipeline has four stages (\Cref{fig:architecture}). The Trend Encoder~(a) aggregates live signals from multiple sources into a trend embedding $\mathbf{e}_\text{tr}$. The TCGM~(b) injects $\mathbf{e}_\text{tr}$ into the cross-attention layers of a diffusion model for image generation and into the prefix space of an LLM decoder for text generation. The MCH~(c) aligns the resulting image and text in CLIP space through a contrastive loss. The EPN~(d) scores all candidates and returns the top-ranked post.
+
+\subsection{Problem Setup}
+\label{sec:formulation}
+
+Let $\mathcal{T}(t) = \{(\kappa_i, s_i, \mathbf{c}_i)\}_{i=1}^{N_t}$ be the set of $N_t$ active trends at time $t$. Each trend has a keyword $\kappa_i$, a popularity score $s_i \in \mathbb{R}$, and a short text context $\mathbf{c}_i$ (a snippet from a trending article).
+
+Given a selected trend $\tau \in \mathcal{T}(t)$ and an optional user intent $u$, the goal is to generate a post $\mathbf{p} = (\mathbf{I}, \mathbf{y}, \mathcal{H})$. $\mathbf{I}$ is an image. $\mathbf{y}$ is a caption. $\mathcal{H}$ is a hashtag set. The post should maximize predicted engagement $\hat{E}(\mathbf{p})$ and keep the image and text coherent.
+
+\subsection{Trend Encoder}
+\label{sec:trend_encoder}
+
+The Trend Encoder converts raw trend signals into a fixed-size embedding $\mathbf{e}_\text{tr} \in \mathbb{R}^{d}$.
+
+We collect trending topics from Twitter/X Trending API, Google Trends, and Reddit rising posts. In our deployed demo, the Google Trends RSS feed is the primary source. It provides real-time trending keywords, approximate search traffic (e.g.\ ``500K+ searches''), and associated news article titles. It requires no API keys. Each trend record carries five attributes: keyword $\kappa$, popularity score $s$, context snippet $\mathbf{c}$, platform tag $\pi$, and temporal velocity $v$ (rate of score increase).
+
+From each trend source, we compute five normalized signal dimensions:
+\begin{itemize}
+    \item \textbf{Popularity}: search traffic relative to the top trending topic.
+    \item \textbf{Velocity}: rank position among active trends. Higher rank means faster rise.
+    \item \textbf{Context richness}: count of associated news articles, normalized.
+    \item \textbf{News coverage}: number of distinct outlets reporting the topic.
+    \item \textbf{Search volume}: absolute search traffic, normalized against a 500K baseline.
+\end{itemize}
+
+We normalize all five dimensions to $[0, 1]$ before encoding. Popularity and search volume are divided by the maximum observed value in the current batch. Velocity equals $1 - \text{rank} / N_t$, where $N_t$ is the number of active trends. Context richness and news coverage are capped at 5 and divided by the cap.
+
+A frozen Sentence-T5 encoder~\cite{ni2022sentencet5} maps the keyword and context into a semantic vector $\mathbf{h}_\text{sem} \in \mathbb{R}^{768}$. The input string is the keyword concatenated with all associated news article titles. A two-layer MLP (ReLU, hidden size 256) projects the scalar features $[s, v, \text{one-hot}(\pi)]$ into $\mathbf{h}_\text{meta} \in \mathbb{R}^{768}$. We add them:
+\begin{equation}
+  \mathbf{e}_\text{tr} = \mathbf{h}_\text{sem} + \mathbf{h}_\text{meta}.
+  \label{eq:trend_emb}
+\end{equation}
+
+\subsection{Trend-Conditioned Generation Module (TCGM)}
+\label{sec:tcgm}
+
+The TCGM steers both image and text generation toward the active trend. It adds lightweight adapters to frozen foundation models.
+
+\paragraph{Image generation.}
+We build on a pretrained SDXL~\cite{podell2024sdxl} backbone. The user intent $u$ (or an auto-generated prompt from the trend context) passes through the SDXL text encoder to produce $\mathbf{c}_\text{text}$. We add a trend adapter to each cross-attention layer. This adapter is a linear projection $W_\text{tr} \in \mathbb{R}^{d \times d_\text{ca}}$ that maps $\mathbf{e}_\text{tr}$ into the cross-attention key/value dimension $d_\text{ca}$. We concatenate with the text conditioning:
+\begin{equation}
+  \mathbf{K}' = [\mathbf{K}_\text{text};\, W_\text{tr}\,\mathbf{e}_\text{tr}], \quad
+  \mathbf{V}' = [\mathbf{V}_\text{text};\, W_\text{tr}'\,\mathbf{e}_\text{tr}].
+  \label{eq:trend_xattn}
+\end{equation}
+
+We train only $W_\text{tr}$ and $W_\text{tr}'$. The SDXL backbone stays frozen. This adds 0.8M parameters. For CPU-only deployment, we swap in a distilled SD-Turbo backbone~\cite{sauer2023adversarial} (4 denoising steps, guidance scale 0.0). This trades image quality for CPU access. At inference we apply classifier-free guidance~\cite{ho2022classifierfree} with scale $w{=}7.5$, interpolating between the unconditional and trend-conditioned noise predictions.
+
+\paragraph{Caption and hashtag generation.}
+A frozen LLaMA-3-8B decoder~\cite{grattafiori2024llama3} generates the caption $\mathbf{y}$ and hashtag set $\mathcal{H}$. We prepend the trend embedding to the LLM input as a soft prefix token through a learned projection $W_\text{prefix} \in \mathbb{R}^{d \times d_\text{LLM}}$. A structured prompt template tells the model to produce a caption followed by a comma-separated hashtag list. The template includes the trend keyword, the platform name, and a target tone (informative, humorous, or urgent). We train only $W_\text{prefix}$ (prefix-tuning~\cite{li2021prefixtuning}). The LLM stays frozen. This preserves the full language ability of LLaMA-3 and avoids full fine-tuning costs.
+
+\subsection{Multimodal Content Harmonizer (MCH)}
+\label{sec:mch}
+
+Generating an image and a caption from the same trend embedding does not guarantee the two match visually and semantically. The MCH aligns them through a contrastive loss in CLIP embedding space~\cite{radford2021learning}.
+
+Let $\phi_I$ and $\phi_T$ be the frozen CLIP image and text encoders. Given a batch of $B$ generated posts, the MCH applies a symmetric InfoNCE loss ($\mathcal{L}_\text{MCH}$) over cosine similarities between all image-text pairs in the batch, with temperature $\tau{=}0.07$. This pushes each generated image to be closest to its own caption in CLIP space, not to other captions in the batch. Gradients flow only through the trend adapters and prefix projections. The SDXL and LLM backbones stay frozen.
+
+\subsection{Engagement Prediction Network (EPN)}
+\label{sec:epn}
+
+The EPN has two roles. It re-ranks candidates at inference so the top-scoring post reaches the user. It provides a reward signal during training that steers the adapters toward higher-engagement output.
+
+\paragraph{Architecture.}
+The EPN is a small Transformer encoder. It takes four inputs: the CLIP image embedding $\phi_I(\mathbf{I})$, the CLIP text embedding $\phi_T(\mathbf{y})$, the trend embedding $\mathbf{e}_\text{tr}$, and a platform embedding $\mathbf{e}_\pi$. Two Transformer layers with 8 heads ($d{=}768$) process the sequence. A linear head maps the \texttt{[CLS]} token to a scalar:
+\begin{equation}
+  \hat{E}(\mathbf{p}) = \text{MLP}\!\bigl(\text{Transformer}([\phi_I;\, \phi_T;\, \mathbf{e}_\text{tr};\, \mathbf{e}_\pi])\bigr).
+  \label{eq:epn}
+\end{equation}
+
+\paragraph{Training the EPN.}
+We pretrain the EPN on TrendPost-100K with MSE loss against log-transformed engagement counts (likes + comments + shares). During the generative training stage, we freeze the EPN and use the negative of the predicted score as a reward loss: $\mathcal{L}_\text{EPN} = -\hat{E}(\mathbf{p})$. This steers the adapters toward generating content with higher predicted engagement.
+
+\paragraph{Re-ranking.}
+At inference, PulseCraft generates $K{=}4$ candidate posts per trend. The EPN scores each one and returns the top candidate. We set $K{=}4$ to balance diversity and cost. Going from $K{=}1$ to $K{=}4$ raises PES by 0.59 (see \Cref{tab:ablation}). Going to $K{=}8$ adds only 0.08 more PES but doubles the scoring time.
+
+\subsection{Full Training Objective}
+\label{sec:training}
+
+The total loss combines three terms:
+\begin{equation}
+  \mathcal{L} = \mathcal{L}_\text{diff} + \lambda_1\,\mathcal{L}_\text{MCH} + \lambda_2\,\mathcal{L}_\text{EPN},
+  \label{eq:total}
+\end{equation}
+where $\lambda_1{=}0.1$ and $\lambda_2{=}0.01$.
+
+Gradients flow only through the trend adapters ($W_\text{tr}$, $W_\text{tr}'$) and the prefix projection ($W_\text{prefix}$). All foundation model backbones stay frozen. Training takes 48 hours on a single 8$\times$A100 node.

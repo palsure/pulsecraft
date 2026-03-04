@@ -1,0 +1,43 @@
+flowchart TD
+    subgraph frontend [Web Frontend: Tailwind CSS + Alpine.js]
+        TAB1["Trend-to-Post Generator"]
+        TAB2["Platform Comparison"]
+        TAB3["Engagement Explorer"]
+        TAB4["Trend Signal Analyzer"]
+        TRENDS_PANEL["Live Trends Panel"]
+    end
+
+    subgraph backend [FastAPI Backend]
+        API_GEN["/api/generate"]
+        API_CMP["/api/compare"]
+        API_EXP["/api/explore"]
+        API_ANZ["/api/analyze"]
+        API_TR["/api/trends"]
+        API_REG["/api/regions"]
+    end
+
+    subgraph pipeline [PulseCraft Pipeline]
+        TREND_ENC["Trend Encoder"]
+        IMG_GEN["Image Gen: SDXL or SD-Turbo"]
+        TXT_GEN["Caption + Hashtag Gen"]
+        VIZ["Visualization: Radar Charts"]
+    end
+
+    subgraph external [External Data]
+        GTRSS["Google Trends RSS"]
+    end
+
+    TAB1 --> API_GEN
+    TAB2 --> API_CMP
+    TAB3 --> API_EXP
+    TAB4 --> API_ANZ
+    TRENDS_PANEL --> API_TR
+    TRENDS_PANEL --> API_REG
+    API_TR --> GTRSS
+    API_ANZ --> GTRSS
+    API_GEN --> TREND_ENC
+    API_GEN --> IMG_GEN
+    API_GEN --> TXT_GEN
+    API_ANZ --> VIZ
+    TREND_ENC --> IMG_GEN
+    TREND_ENC --> TXT_GEN

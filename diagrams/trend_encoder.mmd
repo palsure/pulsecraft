@@ -1,0 +1,50 @@
+flowchart LR
+    subgraph rawSignal [Raw Trend Signal from RSS]
+        KW["Keyword: SolarEclipse2026"]
+        TRAFFIC["Traffic: 500K+ searches"]
+        NEWS_ITEMS["News: 3 articles"]
+        RANK["Rank: #2 of 20"]
+    end
+
+    subgraph signalDims [Normalized Signal Dimensions]
+        POP["Popularity: traffic / max_traffic"]
+        VEL["Velocity: 1 - rank / total"]
+        CTX["Context Richness: news_count / 5"]
+        NEWSC["News Coverage: news_count / 5"]
+        VOL["Search Volume: traffic / 500K"]
+    end
+
+    subgraph semantic [Semantic Branch]
+        CONCAT["Concat keyword + news titles"]
+        ST5["Sentence-T5 Encoder"]
+        HSEM["h_sem: 768-d vector"]
+    end
+
+    subgraph meta [Metadata Branch]
+        SCALAR["popularity, velocity, one-hot platform"]
+        MLP[MLP]
+        HMETA["h_meta: 768-d vector"]
+    end
+
+    ADD["e_tr = h_sem + h_meta"]
+
+    KW --> signalDims
+    TRAFFIC --> signalDims
+    NEWS_ITEMS --> signalDims
+    RANK --> signalDims
+    signalDims --> POP
+    signalDims --> VEL
+    signalDims --> CTX
+    signalDims --> NEWSC
+    signalDims --> VOL
+    KW --> CONCAT
+    NEWS_ITEMS --> CONCAT
+    CONCAT --> ST5
+    ST5 --> HSEM
+    POP --> SCALAR
+    VEL --> SCALAR
+    VOL --> SCALAR
+    SCALAR --> MLP
+    MLP --> HMETA
+    HSEM --> ADD
+    HMETA --> ADD

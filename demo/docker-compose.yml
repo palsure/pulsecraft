@@ -1,0 +1,38 @@
+services:
+  pulsecraft:
+    build: .
+    container_name: pulsecraft-demo
+    ports:
+      - "7860:7860"
+    environment:
+      - DEVICE=cpu
+      - GRADIO_SERVER_NAME=0.0.0.0
+      - GRADIO_SERVER_PORT=7860
+    volumes:
+      - model-cache:/root/.cache
+    restart: unless-stopped
+
+  pulsecraft-gpu:
+    build: .
+    container_name: pulsecraft-demo-gpu
+    ports:
+      - "7860:7860"
+    environment:
+      - DEVICE=cuda
+      - GRADIO_SERVER_NAME=0.0.0.0
+      - GRADIO_SERVER_PORT=7860
+    volumes:
+      - model-cache:/root/.cache
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+    restart: unless-stopped
+    profiles:
+      - gpu
+
+volumes:
+  model-cache:
