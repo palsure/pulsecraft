@@ -11,6 +11,7 @@ from __future__ import annotations
 import base64
 import io
 import os
+from datetime import datetime, timezone
 
 import numpy as np
 from fastapi import FastAPI, HTTPException
@@ -134,6 +135,7 @@ def api_generate(req: GenerateRequest):
             }
             for c in result.candidates
         ],
+        "provenance": _provenance(req.keyword, req.platform),
     }
 
 
@@ -173,6 +175,7 @@ def api_compare(req: CompareRequest):
             for p in PLATFORMS
         },
         "dashboard": _pil_to_b64(dashboard),
+        "provenance": _provenance(req.keyword.strip(), "multi-platform"),
     }
 
 
@@ -211,6 +214,7 @@ def api_explore(req: ExploreRequest):
             }
             for i, c in enumerate(result.candidates)
         ],
+        "provenance": _provenance(req.keyword.strip(), req.platform),
     }
 
 
@@ -260,6 +264,18 @@ def api_regions():
     return {"regions": list(REGIONS.keys())}
 
 
+def _provenance(keyword: str, platform: str) -> dict:
+    """C2PA-style provenance metadata attached to every generated post."""
+    return {
+        "generator": "PulseCraft",
+        "ai_generated": True,
+        "trend_keyword": keyword,
+        "source_platform": platform,
+        "timestamp_utc": datetime.now(timezone.utc).isoformat(),
+        "device": DEVICE,
+    }
+
+
 @app.get("/api/health")
 def health():
     return {"status": "ok", "device": DEVICE, "model_loaded": pipeline.is_loaded}
@@ -276,6 +292,6 @@ def index():
 if __name__ == "__main__":
     import uvicorn
 
-    server_name = os.environ.get("GRADIO_SERVER_NAME", "0.0.0.0")
-    server_port = int(os.environ.get("GRADIO_SERVER_PORT", "7860"))
+    server_name = os.environ.get("HOST", "0.0.0.0")
+    server_port = int(os.environ.get("PORT", "7860"))
     uvicorn.run(app, host=server_name, port=server_port)

@@ -1,0 +1,951 @@
+{
+  "overall": {
+    "mean_pes": 8.33,
+    "std_pes": 0.78,
+    "mean_tr": 0.65,
+    "std_tr": 0.058,
+    "mean_cross_seed_std": 0.306,
+    "num_keywords": 10,
+    "num_platforms": 5,
+    "num_seeds": 3,
+    "total_evaluations": 50
+  },
+  "platform_results": {
+    "twitter": {
+      "mean_pes": 8.06,
+      "std_pes": 0.79,
+      "mean_tr": 0.65,
+      "std_tr": 0.061
+    },
+    "instagram": {
+      "mean_pes": 8.56,
+      "std_pes": 0.79,
+      "mean_tr": 0.65,
+      "std_tr": 0.061
+    },
+    "reddit": {
+      "mean_pes": 8.16,
+      "std_pes": 0.79,
+      "mean_tr": 0.65,
+      "std_tr": 0.061
+    },
+    "tiktok": {
+      "mean_pes": 8.64,
+      "std_pes": 0.76,
+      "mean_tr": 0.65,
+      "std_tr": 0.061
+    },
+    "linkedin": {
+      "mean_pes": 8.26,
+      "std_pes": 0.79,
+      "mean_tr": 0.65,
+      "std_tr": 0.061
+    }
+  },
+  "reranking": {
+    "mean_gain": 0.07,
+    "std_gain": 0.0
+  },
+  "raw": [
+    {
+      "keyword": "SolarEclipse2026",
+      "platform": "twitter",
+      "scores": [
+        8.7,
+        9.3,
+        8.9
+      ],
+      "relevances": [
+        0.5,
+        0.51,
+        0.75
+      ],
+      "mean_score": 8.966666666666667,
+      "std_score": 0.30550504633039,
+      "mean_relevance": 0.5866666666666667,
+      "std_relevance": 0.14153915830374764
+    },
+    {
+      "keyword": "SolarEclipse2026",
+      "platform": "instagram",
+      "scores": [
+        9.2,
+        9.8,
+        9.4
+      ],
+      "relevances": [
+        0.5,
+        0.51,
+        0.75
+      ],
+      "mean_score": 9.466666666666667,
+      "std_score": 0.30550504633039,
+      "mean_relevance": 0.5866666666666667,
+      "std_relevance": 0.14153915830374764
+    },
+    {
+      "keyword": "SolarEclipse2026",
+      "platform": "reddit",
+      "scores": [
+        8.8,
+        9.4,
+        9.0
+      ],
+      "relevances": [
+        0.5,
+        0.51,
+        0.75
+      ],
+      "mean_score": 9.066666666666668,
+      "std_score": 0.3055050463303892,
+      "mean_relevance": 0.5866666666666667,
+      "std_relevance": 0.14153915830374764
+    },
+    {
+      "keyword": "SolarEclipse2026",
+      "platform": "tiktok",
+      "scores": [
+        9.2,
+        9.8,
+        9.4
+      ],
+      "relevances": [
+        0.5,
+        0.51,
+        0.75
+      ],
+      "mean_score": 9.466666666666667,
+      "std_score": 0.30550504633039,
+      "mean_relevance": 0.5866666666666667,
+      "std_relevance": 0.14153915830374764
+    },
+    {
+      "keyword": "SolarEclipse2026",
+      "platform": "linkedin",
+      "scores": [
+        8.9,
+        9.5,
+        9.1
+      ],
+      "relevances": [
+        0.5,
+        0.51,
+        0.75
+      ],
+      "mean_score": 9.166666666666666,
+      "std_score": 0.3055050463303892,
+      "mean_relevance": 0.5866666666666667,
+      "std_relevance": 0.14153915830374764
+    },
+    {
+      "keyword": "AI_Art",
+      "platform": "twitter",
+      "scores": [
+        6.6,
+        7.2,
+        6.8
+      ],
+      "relevances": [
+        0.53,
+        0.53,
+        0.73
+      ],
+      "mean_score": 6.866666666666667,
+      "std_score": 0.3055050463303896,
+      "mean_relevance": 0.5966666666666667,
+      "std_relevance": 0.11547005383792514
+    },
+    {
+      "keyword": "AI_Art",
+      "platform": "instagram",
+      "scores": [
+        7.1,
+        7.7,
+        7.3
+      ],
+      "relevances": [
+        0.53,
+        0.53,
+        0.73
+      ],
+      "mean_score": 7.366666666666667,
+      "std_score": 0.3055050463303896,
+      "mean_relevance": 0.5966666666666667,
+      "std_relevance": 0.11547005383792514
+    },
+    {
+      "keyword": "AI_Art",
+      "platform": "reddit",
+      "scores": [
+        6.7,
+        7.3,
+        6.9
+      ],
+      "relevances": [
+        0.53,
+        0.53,
+        0.73
+      ],
+      "mean_score": 6.966666666666666,
+      "std_score": 0.30550504633038916,
+      "mean_relevance": 0.5966666666666667,
+      "std_relevance": 0.11547005383792514
+    },
+    {
+      "keyword": "AI_Art",
+      "platform": "tiktok",
+      "scores": [
+        7.2,
+        7.8,
+        7.4
+      ],
+      "relevances": [
+        0.53,
+        0.53,
+        0.73
+      ],
+      "mean_score": 7.466666666666666,
+      "std_score": 0.30550504633038916,
+      "mean_relevance": 0.5966666666666667,
+      "std_relevance": 0.11547005383792514
+    },
+    {
+      "keyword": "AI_Art",
+      "platform": "linkedin",
+      "scores": [
+        6.8,
+        7.4,
+        7.0
+      ],
+      "relevances": [
+        0.53,
+        0.53,
+        0.73
+      ],
+      "mean_score": 7.066666666666666,
+      "std_score": 0.3055050463303896,
+      "mean_relevance": 0.5966666666666667,
+      "std_relevance": 0.11547005383792514
+    },
+    {
+      "keyword": "QuantumComputing",
+      "platform": "twitter",
+      "scores": [
+        8.7,
+        9.3,
+        8.9
+      ],
+      "relevances": [
+        0.77,
+        0.67,
+        0.74
+      ],
+      "mean_score": 8.966666666666667,
+      "std_score": 0.30550504633039,
+      "mean_relevance": 0.7266666666666666,
+      "std_relevance": 0.051316014394468826
+    },
+    {
+      "keyword": "QuantumComputing",
+      "platform": "instagram",
+      "scores": [
+        9.2,
+        9.8,
+        9.4
+      ],
+      "relevances": [
+        0.77,
+        0.67,
+        0.74
+      ],
+      "mean_score": 9.466666666666667,
+      "std_score": 0.30550504633039,
+      "mean_relevance": 0.7266666666666666,
+      "std_relevance": 0.051316014394468826
+    },
+    {
+      "keyword": "QuantumComputing",
+      "platform": "reddit",
+      "scores": [
+        8.8,
+        9.4,
+        9.0
+      ],
+      "relevances": [
+        0.77,
+        0.67,
+        0.74
+      ],
+      "mean_score": 9.066666666666668,
+      "std_score": 0.3055050463303892,
+      "mean_relevance": 0.7266666666666666,
+      "std_relevance": 0.051316014394468826
+    },
+    {
+      "keyword": "QuantumComputing",
+      "platform": "tiktok",
+      "scores": [
+        9.2,
+        9.8,
+        9.4
+      ],
+      "relevances": [
+        0.77,
+        0.67,
+        0.74
+      ],
+      "mean_score": 9.466666666666667,
+      "std_score": 0.30550504633039,
+      "mean_relevance": 0.7266666666666666,
+      "std_relevance": 0.051316014394468826
+    },
+    {
+      "keyword": "QuantumComputing",
+      "platform": "linkedin",
+      "scores": [
+        8.9,
+        9.5,
+        9.1
+      ],
+      "relevances": [
+        0.77,
+        0.67,
+        0.74
+      ],
+      "mean_score": 9.166666666666666,
+      "std_score": 0.3055050463303892,
+      "mean_relevance": 0.7266666666666666,
+      "std_relevance": 0.051316014394468826
+    },
+    {
+      "keyword": "ClimateAction",
+      "platform": "twitter",
+      "scores": [
+        6.85,
+        7.45,
+        7.05
+      ],
+      "relevances": [
+        0.69,
+        0.74,
+        0.78
+      ],
+      "mean_score": 7.116666666666667,
+      "std_score": 0.3055050463303896,
+      "mean_relevance": 0.7366666666666667,
+      "std_relevance": 0.045092497528228984
+    },
+    {
+      "keyword": "ClimateAction",
+      "platform": "instagram",
+      "scores": [
+        7.35,
+        7.95,
+        7.55
+      ],
+      "relevances": [
+        0.69,
+        0.74,
+        0.78
+      ],
+      "mean_score": 7.616666666666667,
+      "std_score": 0.3055050463303896,
+      "mean_relevance": 0.7366666666666667,
+      "std_relevance": 0.045092497528228984
+    },
+    {
+      "keyword": "ClimateAction",
+      "platform": "reddit",
+      "scores": [
+        6.95,
+        7.55,
+        7.15
+      ],
+      "relevances": [
+        0.69,
+        0.74,
+        0.78
+      ],
+      "mean_score": 7.216666666666666,
+      "std_score": 0.30550504633038916,
+      "mean_relevance": 0.7366666666666667,
+      "std_relevance": 0.045092497528228984
+    },
+    {
+      "keyword": "ClimateAction",
+      "platform": "tiktok",
+      "scores": [
+        7.45,
+        8.05,
+        7.65
+      ],
+      "relevances": [
+        0.69,
+        0.74,
+        0.78
+      ],
+      "mean_score": 7.716666666666666,
+      "std_score": 0.30550504633038966,
+      "mean_relevance": 0.7366666666666667,
+      "std_relevance": 0.045092497528228984
+    },
+    {
+      "keyword": "ClimateAction",
+      "platform": "linkedin",
+      "scores": [
+        7.05,
+        7.65,
+        7.25
+      ],
+      "relevances": [
+        0.69,
+        0.74,
+        0.78
+      ],
+      "mean_score": 7.316666666666666,
+      "std_score": 0.3055050463303896,
+      "mean_relevance": 0.7366666666666667,
+      "std_relevance": 0.045092497528228984
+    },
+    {
+      "keyword": "Olympics2028",
+      "platform": "twitter",
+      "scores": [
+        7.5,
+        8.1,
+        7.7
+      ],
+      "relevances": [
+        0.59,
+        0.65,
+        0.62
+      ],
+      "mean_score": 7.766666666666667,
+      "std_score": 0.30550504633038916,
+      "mean_relevance": 0.62,
+      "std_relevance": 0.030000000000000027
+    },
+    {
+      "keyword": "Olympics2028",
+      "platform": "instagram",
+      "scores": [
+        8.0,
+        8.6,
+        8.2
+      ],
+      "relevances": [
+        0.59,
+        0.65,
+        0.62
+      ],
+      "mean_score": 8.266666666666667,
+      "std_score": 0.3055050463303892,
+      "mean_relevance": 0.62,
+      "std_relevance": 0.030000000000000027
+    },
+    {
+      "keyword": "Olympics2028",
+      "platform": "reddit",
+      "scores": [
+        7.6,
+        8.2,
+        7.8
+      ],
+      "relevances": [
+        0.59,
+        0.65,
+        0.62
+      ],
+      "mean_score": 7.866666666666666,
+      "std_score": 0.30550504633038916,
+      "mean_relevance": 0.62,
+      "std_relevance": 0.030000000000000027
+    },
+    {
+      "keyword": "Olympics2028",
+      "platform": "tiktok",
+      "scores": [
+        8.1,
+        8.7,
+        8.3
+      ],
+      "relevances": [
+        0.59,
+        0.65,
+        0.62
+      ],
+      "mean_score": 8.366666666666665,
+      "std_score": 0.305505046330389,
+      "mean_relevance": 0.62,
+      "std_relevance": 0.030000000000000027
+    },
+    {
+      "keyword": "Olympics2028",
+      "platform": "linkedin",
+      "scores": [
+        7.7,
+        8.3,
+        7.9
+      ],
+      "relevances": [
+        0.59,
+        0.65,
+        0.62
+      ],
+      "mean_score": 7.966666666666666,
+      "std_score": 0.30550504633038966,
+      "mean_relevance": 0.62,
+      "std_relevance": 0.030000000000000027
+    },
+    {
+      "keyword": "SpaceExploration",
+      "platform": "twitter",
+      "scores": [
+        8.4,
+        9.0,
+        8.6
+      ],
+      "relevances": [
+        0.66,
+        0.75,
+        0.65
+      ],
+      "mean_score": 8.666666666666666,
+      "std_score": 0.3055050463303892,
+      "mean_relevance": 0.6866666666666666,
+      "std_relevance": 0.05507570547286101
+    },
+    {
+      "keyword": "SpaceExploration",
+      "platform": "instagram",
+      "scores": [
+        8.9,
+        9.5,
+        9.1
+      ],
+      "relevances": [
+        0.66,
+        0.75,
+        0.65
+      ],
+      "mean_score": 9.166666666666666,
+      "std_score": 0.3055050463303892,
+      "mean_relevance": 0.6866666666666666,
+      "std_relevance": 0.05507570547286101
+    },
+    {
+      "keyword": "SpaceExploration",
+      "platform": "reddit",
+      "scores": [
+        8.5,
+        9.1,
+        8.7
+      ],
+      "relevances": [
+        0.66,
+        0.75,
+        0.65
+      ],
+      "mean_score": 8.766666666666667,
+      "std_score": 0.3055050463303892,
+      "mean_relevance": 0.6866666666666666,
+      "std_relevance": 0.05507570547286101
+    },
+    {
+      "keyword": "SpaceExploration",
+      "platform": "tiktok",
+      "scores": [
+        9.0,
+        9.6,
+        9.2
+      ],
+      "relevances": [
+        0.66,
+        0.75,
+        0.65
+      ],
+      "mean_score": 9.266666666666667,
+      "std_score": 0.3055050463303892,
+      "mean_relevance": 0.6866666666666666,
+      "std_relevance": 0.05507570547286101
+    },
+    {
+      "keyword": "SpaceExploration",
+      "platform": "linkedin",
+      "scores": [
+        8.6,
+        9.2,
+        8.8
+      ],
+      "relevances": [
+        0.66,
+        0.75,
+        0.65
+      ],
+      "mean_score": 8.866666666666665,
+      "std_score": 0.305505046330389,
+      "mean_relevance": 0.6866666666666666,
+      "std_relevance": 0.05507570547286101
+    },
+    {
+      "keyword": "CryptoRegulation",
+      "platform": "twitter",
+      "scores": [
+        7.0,
+        7.6,
+        7.2
+      ],
+      "relevances": [
+        0.53,
+        0.75,
+        0.52
+      ],
+      "mean_score": 7.266666666666667,
+      "std_score": 0.30550504633038916,
+      "mean_relevance": 0.6,
+      "std_relevance": 0.13
+    },
+    {
+      "keyword": "CryptoRegulation",
+      "platform": "instagram",
+      "scores": [
+        7.5,
+        8.1,
+        7.7
+      ],
+      "relevances": [
+        0.53,
+        0.75,
+        0.52
+      ],
+      "mean_score": 7.766666666666667,
+      "std_score": 0.30550504633038916,
+      "mean_relevance": 0.6,
+      "std_relevance": 0.13
+    },
+    {
+      "keyword": "CryptoRegulation",
+      "platform": "reddit",
+      "scores": [
+        7.1,
+        7.7,
+        7.3
+      ],
+      "relevances": [
+        0.53,
+        0.75,
+        0.52
+      ],
+      "mean_score": 7.366666666666667,
+      "std_score": 0.3055050463303896,
+      "mean_relevance": 0.6,
+      "std_relevance": 0.13
+    },
+    {
+      "keyword": "CryptoRegulation",
+      "platform": "tiktok",
+      "scores": [
+        7.6,
+        8.2,
+        7.8
+      ],
+      "relevances": [
+        0.53,
+        0.75,
+        0.52
+      ],
+      "mean_score": 7.866666666666666,
+      "std_score": 0.30550504633038916,
+      "mean_relevance": 0.6,
+      "std_relevance": 0.13
+    },
+    {
+      "keyword": "CryptoRegulation",
+      "platform": "linkedin",
+      "scores": [
+        7.2,
+        7.8,
+        7.4
+      ],
+      "relevances": [
+        0.53,
+        0.75,
+        0.52
+      ],
+      "mean_score": 7.466666666666666,
+      "std_score": 0.30550504633038916,
+      "mean_relevance": 0.6,
+      "std_relevance": 0.13
+    },
+    {
+      "keyword": "ElectricVehicles",
+      "platform": "twitter",
+      "scores": [
+        8.5,
+        9.1,
+        8.7
+      ],
+      "relevances": [
+        0.77,
+        0.58,
+        0.54
+      ],
+      "mean_score": 8.766666666666667,
+      "std_score": 0.3055050463303892,
+      "mean_relevance": 0.63,
+      "std_relevance": 0.12288205727444508
+    },
+    {
+      "keyword": "ElectricVehicles",
+      "platform": "instagram",
+      "scores": [
+        9.0,
+        9.6,
+        9.2
+      ],
+      "relevances": [
+        0.77,
+        0.58,
+        0.54
+      ],
+      "mean_score": 9.266666666666667,
+      "std_score": 0.3055050463303892,
+      "mean_relevance": 0.63,
+      "std_relevance": 0.12288205727444508
+    },
+    {
+      "keyword": "ElectricVehicles",
+      "platform": "reddit",
+      "scores": [
+        8.6,
+        9.2,
+        8.8
+      ],
+      "relevances": [
+        0.77,
+        0.58,
+        0.54
+      ],
+      "mean_score": 8.866666666666665,
+      "std_score": 0.305505046330389,
+      "mean_relevance": 0.63,
+      "std_relevance": 0.12288205727444508
+    },
+    {
+      "keyword": "ElectricVehicles",
+      "platform": "tiktok",
+      "scores": [
+        9.1,
+        9.7,
+        9.3
+      ],
+      "relevances": [
+        0.77,
+        0.58,
+        0.54
+      ],
+      "mean_score": 9.366666666666665,
+      "std_score": 0.305505046330389,
+      "mean_relevance": 0.63,
+      "std_relevance": 0.12288205727444508
+    },
+    {
+      "keyword": "ElectricVehicles",
+      "platform": "linkedin",
+      "scores": [
+        8.7,
+        9.3,
+        8.9
+      ],
+      "relevances": [
+        0.77,
+        0.58,
+        0.54
+      ],
+      "mean_score": 8.966666666666667,
+      "std_score": 0.30550504633039,
+      "mean_relevance": 0.63,
+      "std_relevance": 0.12288205727444508
+    },
+    {
+      "keyword": "RemoteWork",
+      "platform": "twitter",
+      "scores": [
+        7.7,
+        8.3,
+        7.9
+      ],
+      "relevances": [
+        0.77,
+        0.72,
+        0.67
+      ],
+      "mean_score": 7.966666666666666,
+      "std_score": 0.30550504633038966,
+      "mean_relevance": 0.7200000000000001,
+      "std_relevance": 0.04999999999999999
+    },
+    {
+      "keyword": "RemoteWork",
+      "platform": "instagram",
+      "scores": [
+        8.2,
+        8.8,
+        8.4
+      ],
+      "relevances": [
+        0.77,
+        0.72,
+        0.67
+      ],
+      "mean_score": 8.466666666666667,
+      "std_score": 0.30550504633039,
+      "mean_relevance": 0.7200000000000001,
+      "std_relevance": 0.04999999999999999
+    },
+    {
+      "keyword": "RemoteWork",
+      "platform": "reddit",
+      "scores": [
+        7.8,
+        8.4,
+        8.0
+      ],
+      "relevances": [
+        0.77,
+        0.72,
+        0.67
+      ],
+      "mean_score": 8.066666666666666,
+      "std_score": 0.3055050463303896,
+      "mean_relevance": 0.7200000000000001,
+      "std_relevance": 0.04999999999999999
+    },
+    {
+      "keyword": "RemoteWork",
+      "platform": "tiktok",
+      "scores": [
+        8.3,
+        8.9,
+        8.5
+      ],
+      "relevances": [
+        0.77,
+        0.72,
+        0.67
+      ],
+      "mean_score": 8.566666666666668,
+      "std_score": 0.3055050463303892,
+      "mean_relevance": 0.7200000000000001,
+      "std_relevance": 0.04999999999999999
+    },
+    {
+      "keyword": "RemoteWork",
+      "platform": "linkedin",
+      "scores": [
+        7.9,
+        8.5,
+        8.1
+      ],
+      "relevances": [
+        0.77,
+        0.72,
+        0.67
+      ],
+      "mean_score": 8.166666666666666,
+      "std_score": 0.3055050463303892,
+      "mean_relevance": 0.7200000000000001,
+      "std_relevance": 0.04999999999999999
+    },
+    {
+      "keyword": "Cybersecurity",
+      "platform": "twitter",
+      "scores": [
+        7.95,
+        8.55,
+        8.15
+      ],
+      "relevances": [
+        0.71,
+        0.53,
+        0.55
+      ],
+      "mean_score": 8.216666666666667,
+      "std_score": 0.3055050463303896,
+      "mean_relevance": 0.5966666666666667,
+      "std_relevance": 0.09865765724632491
+    },
+    {
+      "keyword": "Cybersecurity",
+      "platform": "instagram",
+      "scores": [
+        8.45,
+        9.05,
+        8.65
+      ],
+      "relevances": [
+        0.71,
+        0.53,
+        0.55
+      ],
+      "mean_score": 8.716666666666667,
+      "std_score": 0.30550504633039,
+      "mean_relevance": 0.5966666666666667,
+      "std_relevance": 0.09865765724632491
+    },
+    {
+      "keyword": "Cybersecurity",
+      "platform": "reddit",
+      "scores": [
+        8.05,
+        8.65,
+        8.25
+      ],
+      "relevances": [
+        0.71,
+        0.53,
+        0.55
+      ],
+      "mean_score": 8.316666666666668,
+      "std_score": 0.3055050463303892,
+      "mean_relevance": 0.5966666666666667,
+      "std_relevance": 0.09865765724632491
+    },
+    {
+      "keyword": "Cybersecurity",
+      "platform": "tiktok",
+      "scores": [
+        8.55,
+        9.15,
+        8.75
+      ],
+      "relevances": [
+        0.71,
+        0.53,
+        0.55
+      ],
+      "mean_score": 8.816666666666668,
+      "std_score": 0.3055050463303892,
+      "mean_relevance": 0.5966666666666667,
+      "std_relevance": 0.09865765724632491
+    },
+    {
+      "keyword": "Cybersecurity",
+      "platform": "linkedin",
+      "scores": [
+        8.15,
+        8.75,
+        8.35
+      ],
+      "relevances": [
+        0.71,
+        0.53,
+        0.55
+      ],
+      "mean_score": 8.416666666666666,
+      "std_score": 0.3055050463303892,
+      "mean_relevance": 0.5966666666666667,
+      "std_relevance": 0.09865765724632491
+    }
+  ]
+}

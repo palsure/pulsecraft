@@ -38,8 +38,8 @@ Opens at http://localhost:7860.
 | Variable | Default | Description |
 |---|---|---|
 | `DEVICE` | `cpu` | Set to `cuda` for GPU image generation |
-| `GRADIO_SERVER_NAME` | `0.0.0.0` | Host to bind |
-| `GRADIO_SERVER_PORT` | `7860` | Port to bind |
+| `HOST` | `0.0.0.0` | Host to bind |
+| `PORT` | `7860` | Port to bind |
 
 ## Tabs
 
@@ -49,7 +49,7 @@ Platform Comparison: Run one trend across all five platforms (Twitter, Instagram
 
 Engagement Explorer: Generate multiple candidates. See how the EPN re-ranks them by predicted engagement.
 
-Trend Signal Analyzer: View the trend embedding dimensions (popularity, velocity, keyword length, context richness, platform) as a radar chart.
+Trend Signal Analyzer: Enter any keyword to check its live Google Trends status. View signal dimensions (popularity, velocity, context richness, news coverage, search volume) as a radar chart.
 
 About: Architecture overview, deployment info, and paper links.
 
@@ -68,15 +68,20 @@ python app.py
 
 Or in Docker, the GPU profile handles this.
 
+## Provenance Metadata
+
+Every generated post includes a `provenance` field with C2PA-style metadata: generator name, `ai_generated` flag, trend keyword, source platform, and UTC timestamp. This makes AI-generated content traceable and supports responsible deployment.
+
 ## Files
 
 ```
 demo/
-  app.py                  Gradio UI (5 tabs)
+  app.py                  FastAPI backend + JSON API endpoints
   Dockerfile              Container image definition
   docker-compose.yml      CPU and GPU service definitions
   .dockerignore           Files excluded from Docker build
   static/
+    index.html            Single-page frontend (Tailwind CSS + Alpine.js)
     favicon.svg           Browser tab icon
   model/
     __init__.py
@@ -85,6 +90,7 @@ demo/
     pipeline.py            Full PulseCraft pipeline
   utils/
     __init__.py
+    live_trends.py         Google Trends RSS feed integration
     visualization.py       Dashboards, radar charts, post previews
   requirements.txt
   README.md

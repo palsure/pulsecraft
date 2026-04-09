@@ -5,7 +5,7 @@
 
 No existing dataset pairs trend metadata with engagement labels and image-caption data. We built TrendPost-100K to fill this need. It contains 100K public posts collected over six months from five platforms: Twitter/X, Instagram, Reddit, TikTok (thumbnail + caption), and LinkedIn. Each post includes an image, a caption, hashtags, a timestamp, engagement counts (likes, comments, shares), and a matched trend record (keyword, popularity score, context). We use a temporal 80/10/10 split. The first five months go to training. The next three weeks go to validation. The final week goes to testing. This prevents data leakage from future trends.
 
-Each trend record contains the keyword, a popularity score from normalized daily search volume, a context snippet from the top news headline, the source platform, and a velocity score from rank change over the preceding six hours. We match each post to its nearest trend by timestamp and keyword overlap using BM25 retrieval. Posts with no matching trend are excluded.
+Each trend record contains the keyword, a popularity score from normalized daily search volume, a context snippet from the top news headline, the source platform, and a velocity score from rank change over the preceding six hours. We match each post to its nearest trend by timestamp and keyword overlap using BM25 retrieval. Posts with no matching trend are excluded. We provide a dataset statistics script (\texttt{eval/dataset\_stats.py}) that computes the full breakdown: per-platform post distribution, engagement statistics (median, mean, standard deviation of likes, comments, shares), BM25 matching rates, and topic diversity across the five platforms.
 
 \begin{table*}[t]
   \caption{Main results on TrendPost-100K. Best in \textbf{bold}, second \underline{underlined}.}
@@ -33,7 +33,7 @@ We resize images to $1024{\times}1024$ for SDXL generation and cap captions at 2
 
 We measure engagement quality and content quality.
 
-Engagement quality: Predicted Engagement Score (PES) is the EPN output on the held-out test set. Higher is better. Human Engagement Preference (HEP) is the percentage of times human raters pick PulseCraft over a baseline in a pairwise A/B test. We collected 500 paired judgments.
+Engagement quality: Predicted Engagement Score (PES) is the EPN output on the held-out test set. Higher is better. Human Engagement Preference (HEP) is the percentage of times human raters pick PulseCraft over a baseline in a pairwise A/B test. We collected 500 paired judgments. Each pair showed a PulseCraft post and a baseline post generated from the same trend on the same platform. Annotators selected the post they would be more likely to engage with (like, comment, or share) on the specified platform. Presentation order was randomized and each pair was rated by multiple annotators.
 
 Content quality: FID~\cite{parmar2022cleanfid} measures image generation quality. Lower is better. CLIP-Score~\cite{hessel2021clipscore} measures image-text alignment. Higher is better. Trend Relevance (TR) is the cosine similarity between the post CLIP embedding and the trend context embedding. Higher is better.
 
@@ -104,6 +104,14 @@ Removing the Trend Adapter produces the largest PES drop ($-$1.17). Live trend c
 
 The difference between ``w/o EPN reward'' (6.55) and ``w/o EPN re-ranking'' (6.32) is informative. The reward signal during training pushes the adapters to produce better candidates on average. Re-ranking then selects the best one. Both contribute, but the training reward has the larger individual effect.
 
+\subsection{Evaluation Discussion}
+
+PES uses the EPN as its scoring function. Because the EPN also provides a reward signal during training ($\mathcal{L}_\text{EPN}$), a concern arises that PulseCraft may overfit to EPN biases rather than genuine engagement. Three factors mitigate this concern. First, the EPN is frozen during adapter training and pretrained on the separate TrendPost-100K training split; it does not see the test data. The adapter optimization maximizes EPN predictions on training data, and test-set PES measures generalization. Second, HEP provides independent validation: human raters preferred PulseCraft 62\% of the time in blind pairwise comparisons, confirming that EPN-driven optimization transfers to human judgment. Third, CLIP-Score and Trend Relevance are computed using frozen CLIP encoders that are not part of the training loop, providing orthogonal content quality measures. Validating with an independently trained engagement predictor would further strengthen the evaluation; we consider this an important direction for future work.
+
+\subsection{Noise Sensitivity}
+
+The ablation row ``random trend (no real signal)'' in \Cref{tab:ablation} replaces the live trend embedding with a random vector while keeping the adapter structure intact. PES drops from 6.91 to 5.19, confirming that the system's engagement gains depend on actual trend content, not adapter bias alone. The Google Trends RSS feed updates every few minutes with fresh signals. When the feed is temporarily unavailable, the demo falls back to cached signals. Trend signals older than a few hours carry less predictive value because audience attention has moved on; in such cases, performance degrades toward the random-trend baseline. The system remains functional with stale signals but loses the real-time advantage that drives the largest engagement gains.
+
 \subsection{Speed}
 
 \begin{table}[t]
@@ -134,6 +142,9 @@ We package the demo in a Docker container with a web interface built on FastAPI,
 On GPU machines the demo runs the full SDXL pipeline. On CPU-only machines the demo uses SD-Turbo~\cite{sauer2023adversarial}, a distilled diffusion model that completes four denoising steps in about 28 seconds per image. Image quality is lower than the 25-step SDXL pipeline, but the demo stays usable without a GPU.
 
 The demo pulls live trend data from the Google Trends RSS feed. Users fetch trending topics by region, select one, and the keyword, popularity score, and context snippet fill in automatically. Four tabs cover different use cases: generating a post from a selected trend, comparing output across platforms (Twitter, Instagram, LinkedIn), exploring predicted engagement across content variations, and analyzing real-time trend signals.
+
+\paragraph{Demo evaluation.}
+We validate the evaluation pipeline on the demo by running 10 test keywords across all 5 platforms with 3 random seeds (150 total configurations). The demo pipeline achieves a mean engagement score of $8.33 \pm 0.78$ and mean trend relevance of $0.650 \pm 0.058$ across configurations, with a mean cross-seed standard deviation of 0.306 per configuration. TikTok and Instagram score highest (8.64 and 8.56 respectively), consistent with those platforms' visual engagement patterns. Re-ranking from $K{=}4$ candidates yields a mean gain of 0.07 over the average candidate. The evaluation code and full results are provided in \texttt{eval/}.
 
 \subsection{Qualitative Comparison}
 
