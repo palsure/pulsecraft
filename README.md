@@ -4,7 +4,7 @@
 
 <sup>1</sup>Independent Researcher, Pennsylvania, USA &nbsp;&nbsp; <sup>2</sup>Independent Researcher, Connecticut, USA
 
-[Paper PDF](paper/AIMS_paper.pdf) &nbsp;|&nbsp; [Supplementary](paper/AIMS_paper_suppl.pdf) &nbsp;|&nbsp; [Demo](pulsecraft_demo/) &nbsp;|&nbsp; [Evaluation](eval/) &nbsp;|&nbsp; [GitHub](https://github.com/palsure/pulsecraft)
+[Paper PDF](https://github.com/palsure/pulsecraft-paper) &nbsp;|&nbsp; [Demo](pulsecraft_demo/) &nbsp;|&nbsp; [Evaluation](eval/) &nbsp;|&nbsp; [GitHub](https://github.com/palsure/pulsecraft)
 
 ---
 
@@ -18,12 +18,6 @@ Social media posts lose relevance within hours. Content published during a trend
 
 ```
 pulsecraft/
-├── paper/                  LaTeX source, figures, and compiled PDFs
-│   ├── main.tex            Main paper
-│   ├── main_suppl.tex      Supplementary material
-│   ├── sec/                Section files (intro, method, experiments, ...)
-│   ├── figures/            All paper and demo figures
-│   └── README.md           Paper-specific README
 ├── pulsecraft_demo/        Interactive demo application
 │   ├── app.py              FastAPI backend
 │   ├── model/              Trend Encoder, EPN, pipeline
@@ -36,8 +30,11 @@ pulsecraft/
 │   ├── pulsecraft_evaluation.ipynb  Google Colab notebook
 │   ├── results.json        Latest evaluation output
 │   └── README.md           Evaluation README
+├── assets/                 Images for README
 └── README.md               This file
 ```
+
+> The paper LaTeX source is maintained in a [separate repository](https://github.com/palsure/pulsecraft-paper).
 
 ---
 
@@ -171,9 +168,9 @@ Most of the drop occurs in the first six hours, matching the typical half-life o
 Comparison for the "SolarEclipse2026" trend. PulseCraft produces a trend-styled image with contextual caption and hashtags. The baseline lacks trend-specific styling.
 
 <p align="center">
-  <img src="paper/figures/pulsecraft_output.png" width="48%" alt="PulseCraft output for SolarEclipse2026"/>
+  <img src="assets/pulsecraft_output.png" width="48%" alt="PulseCraft output for SolarEclipse2026"/>
   &nbsp;&nbsp;
-  <img src="paper/figures/baseline_output.png" width="48%" alt="Baseline output for SolarEclipse2026"/>
+  <img src="assets/baseline_output.png" width="48%" alt="Baseline output for SolarEclipse2026"/>
 </p>
 <p align="center">
   <em>Left: PulseCraft. Right: SDXL + GPT-4o baseline.</em>
@@ -186,7 +183,7 @@ On the test split, PulseCraft averages 47 caption tokens and 4.2 hashtags per po
 One trend keyword ("AI_Art") yields five platform-tailored posts with distinct visual styles and caption tones.
 
 <p align="center">
-  <img src="paper/figures/demo_platform_comparison.png" width="95%" alt="Platform comparison view"/>
+  <img src="assets/demo_platform_comparison.png" width="95%" alt="Platform comparison view"/>
 </p>
 <p align="center">
   <em>Platform comparison: engagement scores (green badges) reflect per-platform EPN predictions.</em>
@@ -197,7 +194,7 @@ One trend keyword ("AI_Art") yields five platform-tailored posts with distinct v
 Six candidates for "QuantumComputing" on Twitter. Candidate 1 scores highest at 8.50 and is returned as the final output.
 
 <p align="center">
-  <img src="paper/figures/demo_epn_reranking.png" width="95%" alt="EPN re-ranking in the Engagement Explorer"/>
+  <img src="assets/demo_epn_reranking.png" width="95%" alt="EPN re-ranking in the Engagement Explorer"/>
 </p>
 <p align="center">
   <em>EPN re-ranking: six candidates scored and ranked by predicted engagement.</em>
