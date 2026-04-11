@@ -6,7 +6,7 @@ Scripts and notebook for reproducing the evaluation results from the paper.
 
 | File | Description |
 |:---|:---|
-| `evaluate.py` | Main evaluation script — runs the demo pipeline across keywords, platforms, and seeds |
+| `evaluate.py` | Main evaluation script that runs the demo pipeline across keywords, platforms, and seeds |
 | `dataset_stats.py` | TrendPost-100K dataset statistics (paper reference values or from a real data file) |
 | `pulsecraft_evaluation.ipynb` | Google Colab notebook with interactive analysis and visualizations |
 | `results.json` | Latest evaluation output |

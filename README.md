@@ -75,17 +75,17 @@ Google Trends RSS ──► Trend Encoder ──► e_tr (768-d embedding)
 | **Trend Encoder** | Frozen Sentence-T5 (semantic) + 2-layer MLP (metadata) | 768-d output |
 | **TCGM** | Lightweight adapters (W_tr, W_prefix) on frozen SDXL and LLaMA-3 | 0.8M trainable |
 | **MCH** | Symmetric InfoNCE loss over CLIP image/text embeddings | τ = 0.07 |
-| **EPN** | 2-layer Transformer encoder (8 heads, d=768) with linear score head | — |
+| **EPN** | 2-layer Transformer encoder (8 heads, d=768) with linear score head | - |
 
 ---
 
 ## Contributions
 
-1. **TCGM** — injects live trend embeddings into cross-attention (diffusion) and prefix space (LLM) so image and text track the active trend without manual prompt writing.
-2. **EPN** — trained on historical post data, scores candidates and provides a reward signal for re-ranking at inference.
-3. **MCH** — aligns image and caption in shared CLIP space to keep visual and textual elements coherent.
-4. **TrendPost-100K** — benchmark of 100K posts from five platforms with engagement labels, trend metadata, and image-caption pairs.
-5. **Open-source demo** — pulls live Google Trends data, generates posts in real time, and visualizes trend signals.
+1. **TCGM**: Injects live trend embeddings into cross-attention (diffusion) and prefix space (LLM) so image and text track the active trend without manual prompt writing.
+2. **EPN**: Trained on historical post data, scores candidates and provides a reward signal for re-ranking at inference.
+3. **MCH**: Aligns image and caption in shared CLIP space to keep visual and textual elements coherent.
+4. **TrendPost-100K**: A benchmark of 100K posts from five platforms with engagement labels, trend metadata, and image-caption pairs.
+5. **Open-source demo**: Pulls live Google Trends data, generates posts in real time, and visualizes trend signals.
 
 ---
 
@@ -118,14 +118,14 @@ PulseCraft beats the strongest baseline on all five platforms. The largest margi
 
 | Configuration | PES ↑ | CLIP-S ↑ | ΔPES |
 |:---|:---:|:---:|:---:|
-| Full PulseCraft | **6.91** | **0.369** | — |
-| w/o Trend Adapter (TCGM) | 5.74 | 0.318 | −1.17 |
-| w/o EPN re-ranking | 6.32 | 0.365 | −0.59 |
-| w/o MCH loss | 6.78 | 0.311 | −0.13 |
-| w/o EPN reward (λ₂ = 0) | 6.55 | 0.361 | −0.36 |
-| Random trend (no real signal) | 5.19 | 0.324 | −1.72 |
+| Full PulseCraft | **6.91** | **0.369** | - |
+| w/o Trend Adapter (TCGM) | 5.74 | 0.318 | -1.17 |
+| w/o EPN re-ranking | 6.32 | 0.365 | -0.59 |
+| w/o MCH loss | 6.78 | 0.311 | -0.13 |
+| w/o EPN reward (λ₂ = 0) | 6.55 | 0.361 | -0.36 |
+| Random trend (no real signal) | 5.19 | 0.324 | -1.72 |
 
-Removing the Trend Adapter causes the largest PES drop (−1.17). Removing the MCH loss drops CLIP-Score from 0.369 to 0.311 while PES stays nearly flat — alignment loss and engagement loss address different targets. Replacing the real trend embedding with a random vector pulls PES toward baseline values: the system needs real trend content, not the adapter alone.
+Removing the Trend Adapter causes the largest PES drop (-1.17). Removing the MCH loss drops CLIP-Score from 0.369 to 0.311 while PES stays nearly flat. This shows that the alignment loss and engagement loss address different targets. Replacing the real trend embedding with a random vector pulls PES toward baseline values, which confirms that the system needs real trend content, not the adapter alone.
 
 ### Table 4: Effect of Candidate Count K
 
@@ -143,9 +143,9 @@ PES rises steeply from K=1 to K=4 (+0.59). Going from 4 to 16 adds only 0.11 PES
 
 | Delay | PES | Drop |
 |:---:|:---:|:---:|
-| 0 h | 6.91 | — |
-| 6 h | 6.18 | −10.6% |
-| 24 h | 5.52 | −20.1% |
+| 0 h | 6.91 | - |
+| 6 h | 6.18 | -10.6% |
+| 24 h | 5.52 | -20.1% |
 
 Most of the drop occurs in the first six hours, matching the typical half-life of trending topics.
 
@@ -211,13 +211,13 @@ Six candidates for "QuantumComputing" on Twitter. Candidate 1 scores highest at 
 | Reddit | 21,780 | 21.8% | 18 | 5 |
 | TikTok | 14,650 | 14.7% | 340 | 12 |
 | LinkedIn | 10,835 | 10.8% | 23 | 2 |
-| **Total** | **100,000** | **100%** | — | — |
+| **Total** | **100,000** | **100%** | - | - |
 
-- **Collection period**: January–June 2025
+- **Collection period**: January to June 2025
 - **BM25 threshold**: 2.0 (29.6% of 142K collected posts excluded)
 - **Unique trend keywords**: 4,218 across 7 categories
 - **Topic distribution**: Entertainment 24%, Sports 19%, Technology 17%, Politics 15%, Science & Health 12%, Finance 8%, Other 5%
-- **Temporal split**: Train (months 1–5, ~80K), Validation (weeks 1–3 of month 6, ~10K), Test (week 4 of month 6, ~10K)
+- **Temporal split**: Train (months 1 to 5, ~80K), Validation (weeks 1 to 3 of month 6, ~10K), Test (week 4 of month 6, ~10K)
 - **Engagement labels**: likes + comments + shares, normalized with log(1+x) for EPN training
 - **Trend matching**: BM25 retrieval over caption against active trend keywords
 
