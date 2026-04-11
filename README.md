@@ -1,11 +1,5 @@
 # PulseCraft: Real-Time Trend-Aware Multimodal Content Generation for Social Media Engagement
 
-**Suresh Kumar Palus**<sup>1</sup> &nbsp;&nbsp; **Partha Sarathi Samal**<sup>2</sup>
-
-<sup>1</sup>Independent Researcher, Pennsylvania, USA &nbsp;&nbsp; <sup>2</sup>Independent Researcher, Connecticut, USA
-
-[Paper PDF](https://github.com/palsure/pulsecraft-paper) &nbsp;|&nbsp; [Demo](pulsecraft_demo/) &nbsp;|&nbsp; [Evaluation](eval/) &nbsp;|&nbsp; [GitHub](https://github.com/palsure/pulsecraft)
-
 ---
 
 ## Abstract
