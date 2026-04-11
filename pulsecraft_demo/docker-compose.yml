@@ -8,6 +8,7 @@ services:
       - DEVICE=cpu
       - HOST=0.0.0.0
       - PORT=7860
+      - RATE_LIMIT=10
     volumes:
       - model-cache:/root/.cache
     restart: unless-stopped
@@ -21,6 +22,7 @@ services:
       - DEVICE=cuda
       - HOST=0.0.0.0
       - PORT=7860
+      - RATE_LIMIT=10
     volumes:
       - model-cache:/root/.cache
     deploy:

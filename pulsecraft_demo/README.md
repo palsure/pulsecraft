@@ -95,13 +95,3 @@ demo/
   requirements.txt
   README.md
 ```
-
-## Mermaid Diagrams
-
-Architecture diagrams live in ../diagrams/ as .mmd files. Render them with any mermaid viewer (VS Code extension, mermaid.live, or GitHub preview).
-
-- architecture.mmd: Full system architecture
-- pipeline_flow.mmd: Step-by-step inference flow
-- training_flow.mmd: Training loss structure
-- trend_encoder.mmd: Trend Encoder detail
-- epn_reranking.mmd: EPN candidate re-ranking

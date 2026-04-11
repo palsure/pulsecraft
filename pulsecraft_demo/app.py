@@ -11,10 +11,12 @@ from __future__ import annotations
 import base64
 import io
 import os
+import time
+from collections import defaultdict
 from datetime import datetime, timezone
 
 import numpy as np
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
@@ -30,10 +32,45 @@ from utils.visualization import (
 from utils.live_trends import fetch_trending, analyze_keyword, REGIONS
 
 DEVICE = os.environ.get("DEVICE", "cpu")
+RATE_LIMIT = int(os.environ.get("RATE_LIMIT", "10"))
 pipeline = PulseCraftPipeline(device=DEVICE)
 
 app = FastAPI(title="PulseCraft API")
 app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["*"], allow_headers=["*"])
+
+
+# ---------------------------------------------------------------------------
+# Rate limiting: per-IP, RATE_LIMIT requests per 60-second window
+# ---------------------------------------------------------------------------
+_rate_store: dict[str, list[float]] = defaultdict(list)
+
+def _check_rate_limit(request: Request):
+    client_ip = request.client.host if request.client else "unknown"
+    now = time.time()
+    window = [t for t in _rate_store[client_ip] if now - t < 60]
+    if len(window) >= RATE_LIMIT:
+        raise HTTPException(429, f"Rate limit exceeded ({RATE_LIMIT} requests/min). Try again later.")
+    window.append(now)
+    _rate_store[client_ip] = window
+
+
+# ---------------------------------------------------------------------------
+# Content filtering: keyword blocklist + caption safety check
+# ---------------------------------------------------------------------------
+BLOCKED_TERMS = {
+    "violence", "murder", "kill", "assault", "terrorism", "terrorist",
+    "hate speech", "racial slur", "nazi", "white supremacy",
+    "explicit", "pornography", "nude", "nsfw",
+    "self-harm", "suicide",
+}
+
+def _filter_caption(caption: str, hashtags: list[str]) -> bool:
+    """Return True if content passes safety check, False if blocked."""
+    text = (caption + " " + " ".join(hashtags)).lower()
+    for term in BLOCKED_TERMS:
+        if term in text:
+            return False
+    return True
 
 STATIC_DIR = os.path.join(os.path.dirname(__file__), "static")
 
@@ -90,9 +127,10 @@ class TrendsRequest(BaseModel):
 # --- API endpoints ---
 
 @app.post("/api/generate")
-def api_generate(req: GenerateRequest):
+def api_generate(req: GenerateRequest, request: Request):
     if not req.keyword.strip():
         raise HTTPException(400, "Enter a trend keyword.")
+    _check_rate_limit(request)
     _ensure_loaded()
 
     trend = TrendSignal(
@@ -111,6 +149,11 @@ def api_generate(req: GenerateRequest):
     )
     result = pipeline.generate(config)
     best = result.best
+
+    if not _filter_caption(best.caption, best.hashtags):
+        raise HTTPException(
+            451, "Generated content was blocked by the safety filter. Try a different keyword or context."
+        )
 
     scores = [c.engagement_score for c in result.candidates]
     labels = [f"Candidate {i+1}" for i in range(len(scores))]
@@ -143,9 +186,10 @@ PLATFORMS = ["twitter", "instagram", "reddit", "tiktok", "linkedin"]
 
 
 @app.post("/api/compare")
-def api_compare(req: CompareRequest):
+def api_compare(req: CompareRequest, request: Request):
     if not req.keyword.strip():
         raise HTTPException(400, "Enter a trend keyword.")
+    _check_rate_limit(request)
     _ensure_loaded()
 
     results = {}
@@ -180,9 +224,10 @@ def api_compare(req: CompareRequest):
 
 
 @app.post("/api/explore")
-def api_explore(req: ExploreRequest):
+def api_explore(req: ExploreRequest, request: Request):
     if not req.keyword.strip():
         raise HTTPException(400, "Enter a trend keyword.")
+    _check_rate_limit(request)
     _ensure_loaded()
 
     trend = TrendSignal(
@@ -278,7 +323,13 @@ def _provenance(keyword: str, platform: str) -> dict:
 
 @app.get("/api/health")
 def health():
-    return {"status": "ok", "device": DEVICE, "model_loaded": pipeline.is_loaded}
+    return {
+        "status": "ok",
+        "device": DEVICE,
+        "model_loaded": pipeline.is_loaded,
+        "rate_limit_per_min": RATE_LIMIT,
+        "content_filter": "enabled",
+    }
 
 
 app.mount("/static", StaticFiles(directory=STATIC_DIR), name="static")

@@ -1,0 +1,1910 @@
+{
+  "overall": {
+    "mean_pes": 8.99,
+    "ci95_pes": 0.17,
+    "mean_tr": 0.655,
+    "ci95_tr": 0.024,
+    "cross_seed_std": 0.0,
+    "num_keywords": 10,
+    "num_platforms": 5,
+    "num_seeds": 5,
+    "total_configs": 50,
+    "platform_results": {
+      "twitter": {
+        "mean_pes": 8.73,
+        "ci95_pes": 0.43,
+        "mean_tr": 0.655,
+        "ci95_tr": 0.063
+      },
+      "instagram": {
+        "mean_pes": 9.2,
+        "ci95_pes": 0.4,
+        "mean_tr": 0.655,
+        "ci95_tr": 0.063
+      },
+      "reddit": {
+        "mean_pes": 8.83,
+        "ci95_pes": 0.43,
+        "mean_tr": 0.655,
+        "ci95_tr": 0.063
+      },
+      "tiktok": {
+        "mean_pes": 9.28,
+        "ci95_pes": 0.38,
+        "mean_tr": 0.655,
+        "ci95_tr": 0.063
+      },
+      "linkedin": {
+        "mean_pes": 8.93,
+        "ci95_pes": 0.43,
+        "mean_tr": 0.655,
+        "ci95_tr": 0.063
+      }
+    },
+    "per_keyword": [
+      {
+        "keyword": "SolarEclipse2026",
+        "platform": "twitter",
+        "scores": [
+          9.5,
+          9.5,
+          9.5,
+          9.5,
+          9.5
+        ],
+        "relevances": [
+          0.5,
+          0.66,
+          0.66,
+          0.66,
+          0.66
+        ],
+        "mean_score": 9.5,
+        "ci95_score": 0.0,
+        "mean_relevance": 0.6280000000000001,
+        "ci95_relevance": 0.08884624336632939
+      },
+      {
+        "keyword": "SolarEclipse2026",
+        "platform": "instagram",
+        "scores": [
+          9.9,
+          9.9,
+          9.9,
+          9.9,
+          9.9
+        ],
+        "relevances": [
+          0.5,
+          0.66,
+          0.66,
+          0.66,
+          0.66
+        ],
+        "mean_score": 9.9,
+        "ci95_score": 0.0,
+        "mean_relevance": 0.6280000000000001,
+        "ci95_relevance": 0.08884624336632939
+      },
+      {
+        "keyword": "SolarEclipse2026",
+        "platform": "reddit",
+        "scores": [
+          9.6,
+          9.6,
+          9.6,
+          9.6,
+          9.6
+        ],
+        "relevances": [
+          0.5,
+          0.66,
+          0.66,
+          0.66,
+          0.66
+        ],
+        "mean_score": 9.6,
+        "ci95_score": 0.0,
+        "mean_relevance": 0.6280000000000001,
+        "ci95_relevance": 0.08884624336632939
+      },
+      {
+        "keyword": "SolarEclipse2026",
+        "platform": "tiktok",
+        "scores": [
+          9.9,
+          9.9,
+          9.9,
+          9.9,
+          9.9
+        ],
+        "relevances": [
+          0.5,
+          0.66,
+          0.66,
+          0.66,
+          0.66
+        ],
+        "mean_score": 9.9,
+        "ci95_score": 0.0,
+        "mean_relevance": 0.6280000000000001,
+        "ci95_relevance": 0.08884624336632939
+      },
+      {
+        "keyword": "SolarEclipse2026",
+        "platform": "linkedin",
+        "scores": [
+          9.7,
+          9.7,
+          9.7,
+          9.7,
+          9.7
+        ],
+        "relevances": [
+          0.5,
+          0.66,
+          0.66,
+          0.66,
+          0.66
+        ],
+        "mean_score": 9.7,
+        "ci95_score": 0.0,
+        "mean_relevance": 0.6280000000000001,
+        "ci95_relevance": 0.08884624336632939
+      },
+      {
+        "keyword": "AI_Art",
+        "platform": "twitter",
+        "scores": [
+          7.6,
+          7.6,
+          7.6,
+          7.6,
+          7.6
+        ],
+        "relevances": [
+          0.67,
+          0.59,
+          0.59,
+          0.59,
+          0.59
+        ],
+        "mean_score": 7.6,
+        "ci95_score": 0.0,
+        "mean_relevance": 0.606,
+        "ci95_relevance": 0.044423121683164736
+      },
+      {
+        "keyword": "AI_Art",
+        "platform": "instagram",
+        "scores": [
+          8.1,
+          8.1,
+          8.1,
+          8.1,
+          8.1
+        ],
+        "relevances": [
+          0.67,
+          0.59,
+          0.59,
+          0.59,
+          0.59
+        ],
+        "mean_score": 8.1,
+        "ci95_score": 0.0,
+        "mean_relevance": 0.606,
+        "ci95_relevance": 0.044423121683164736
+      },
+      {
+        "keyword": "AI_Art",
+        "platform": "reddit",
+        "scores": [
+          7.7,
+          7.7,
+          7.7,
+          7.7,
+          7.7
+        ],
+        "relevances": [
+          0.67,
+          0.59,
+          0.59,
+          0.59,
+          0.59
+        ],
+        "mean_score": 7.7,
+        "ci95_score": 0.0,
+        "mean_relevance": 0.606,
+        "ci95_relevance": 0.044423121683164736
+      },
+      {
+        "keyword": "AI_Art",
+        "platform": "tiktok",
+        "scores": [
+          8.2,
+          8.2,
+          8.2,
+          8.2,
+          8.2
+        ],
+        "relevances": [
+          0.67,
+          0.59,
+          0.59,
+          0.59,
+          0.59
+        ],
+        "mean_score": 8.2,
+        "ci95_score": 0.0,
+        "mean_relevance": 0.606,
+        "ci95_relevance": 0.044423121683164736
+      },
+      {
+        "keyword": "AI_Art",
+        "platform": "linkedin",
+        "scores": [
+          7.8,
+          7.8,
+          7.8,
+          7.8,
+          7.8
+        ],
+        "relevances": [
+          0.67,
+          0.59,
+          0.59,
+          0.59,
+          0.59
+        ],
+        "mean_score": 7.8,
+        "ci95_score": 0.0,
+        "mean_relevance": 0.606,
+        "ci95_relevance": 0.044423121683164736
+      },
+      {
+        "keyword": "QuantumComputing",
+        "platform": "twitter",
+        "scores": [
+          8.4,
+          8.4,
+          8.4,
+          8.4,
+          8.4
+        ],
+        "relevances": [
+          0.64,
+          0.64,
+          0.64,
+          0.64,
+          0.64
+        ],
+        "mean_score": 8.4,
+        "ci95_score": 0.0,
+        "mean_relevance": 0.64,
+        "ci95_relevance": 0.0
+      },
+      {
+        "keyword": "QuantumComputing",
+        "platform": "instagram",
+        "scores": [
+          8.9,
+          8.9,
+          8.9,
+          8.9,
+          8.9
+        ],
+        "relevances": [
+          0.64,
+          0.64,
+          0.64,
+          0.64,
+          0.64
+        ],
+        "mean_score": 8.9,
+        "ci95_score": 0.0,
+        "mean_relevance": 0.64,
+        "ci95_relevance": 0.0
+      },
+      {
+        "keyword": "QuantumComputing",
+        "platform": "reddit",
+        "scores": [
+          8.5,
+          8.5,
+          8.5,
+          8.5,
+          8.5
+        ],
+        "relevances": [
+          0.64,
+          0.64,
+          0.64,
+          0.64,
+          0.64
+        ],
+        "mean_score": 8.5,
+        "ci95_score": 0.0,
+        "mean_relevance": 0.64,
+        "ci95_relevance": 0.0
+      },
+      {
+        "keyword": "QuantumComputing",
+        "platform": "tiktok",
+        "scores": [
+          9.0,
+          9.0,
+          9.0,
+          9.0,
+          9.0
+        ],
+        "relevances": [
+          0.64,
+          0.64,
+          0.64,
+          0.64,
+          0.64
+        ],
+        "mean_score": 9.0,
+        "ci95_score": 0.0,
+        "mean_relevance": 0.64,
+        "ci95_relevance": 0.0
+      },
+      {
+        "keyword": "QuantumComputing",
+        "platform": "linkedin",
+        "scores": [
+          8.6,
+          8.6,
+          8.6,
+          8.6,
+          8.6
+        ],
+        "relevances": [
+          0.64,
+          0.64,
+          0.64,
+          0.64,
+          0.64
+        ],
+        "mean_score": 8.6,
+        "ci95_score": 0.0,
+        "mean_relevance": 0.64,
+        "ci95_relevance": 0.0
+      },
+      {
+        "keyword": "ClimateAction",
+        "platform": "twitter",
+        "scores": [
+          8.25,
+          8.25,
+          8.25,
+          8.25,
+          8.25
+        ],
+        "relevances": [
+          0.68,
+          0.79,
+          0.79,
+          0.79,
+          0.79
+        ],
+        "mean_score": 8.25,
+        "ci95_score": 0.0,
+        "mean_relevance": 0.768,
+        "ci95_relevance": 0.061081792314351444
+      },
+      {
+        "keyword": "ClimateAction",
+        "platform": "instagram",
+        "scores": [
+          8.75,
+          8.75,
+          8.75,
+          8.75,
+          8.75
+        ],
+        "relevances": [
+          0.68,
+          0.79,
+          0.79,
+          0.79,
+          0.79
+        ],
+        "mean_score": 8.75,
+        "ci95_score": 0.0,
+        "mean_relevance": 0.768,
+        "ci95_relevance": 0.061081792314351444
+      },
+      {
+        "keyword": "ClimateAction",
+        "platform": "reddit",
+        "scores": [
+          8.35,
+          8.35,
+          8.35,
+          8.35,
+          8.35
+        ],
+        "relevances": [
+          0.68,
+          0.79,
+          0.79,
+          0.79,
+          0.79
+        ],
+        "mean_score": 8.35,
+        "ci95_score": 0.0,
+        "mean_relevance": 0.768,
+        "ci95_relevance": 0.061081792314351444
+      },
+      {
+        "keyword": "ClimateAction",
+        "platform": "tiktok",
+        "scores": [
+          8.85,
+          8.85,
+          8.85,
+          8.85,
+          8.85
+        ],
+        "relevances": [
+          0.68,
+          0.79,
+          0.79,
+          0.79,
+          0.79
+        ],
+        "mean_score": 8.85,
+        "ci95_score": 0.0,
+        "mean_relevance": 0.768,
+        "ci95_relevance": 0.061081792314351444
+      },
+      {
+        "keyword": "ClimateAction",
+        "platform": "linkedin",
+        "scores": [
+          8.45,
+          8.45,
+          8.45,
+          8.45,
+          8.45
+        ],
+        "relevances": [
+          0.68,
+          0.79,
+          0.79,
+          0.79,
+          0.79
+        ],
+        "mean_score": 8.45,
+        "ci95_score": 0.0,
+        "mean_relevance": 0.768,
+        "ci95_relevance": 0.061081792314351444
+      },
+      {
+        "keyword": "Olympics2028",
+        "platform": "twitter",
+        "scores": [
+          8.6,
+          8.6,
+          8.6,
+          8.6,
+          8.6
+        ],
+        "relevances": [
+          0.65,
+          0.54,
+          0.54,
+          0.54,
+          0.54
+        ],
+        "mean_score": 8.6,
+        "ci95_score": 0.0,
+        "mean_relevance": 0.562,
+        "ci95_relevance": 0.061081792314351444
+      },
+      {
+        "keyword": "Olympics2028",
+        "platform": "instagram",
+        "scores": [
+          9.1,
+          9.1,
+          9.1,
+          9.1,
+          9.1
+        ],
+        "relevances": [
+          0.65,
+          0.54,
+          0.54,
+          0.54,
+          0.54
+        ],
+        "mean_score": 9.1,
+        "ci95_score": 0.0,
+        "mean_relevance": 0.562,
+        "ci95_relevance": 0.061081792314351444
+      },
+      {
+        "keyword": "Olympics2028",
+        "platform": "reddit",
+        "scores": [
+          8.7,
+          8.7,
+          8.7,
+          8.7,
+          8.7
+        ],
+        "relevances": [
+          0.65,
+          0.54,
+          0.54,
+          0.54,
+          0.54
+        ],
+        "mean_score": 8.7,
+        "ci95_score": 0.0,
+        "mean_relevance": 0.562,
+        "ci95_relevance": 0.061081792314351444
+      },
+      {
+        "keyword": "Olympics2028",
+        "platform": "tiktok",
+        "scores": [
+          9.2,
+          9.2,
+          9.2,
+          9.2,
+          9.2
+        ],
+        "relevances": [
+          0.65,
+          0.54,
+          0.54,
+          0.54,
+          0.54
+        ],
+        "mean_score": 9.2,
+        "ci95_score": 0.0,
+        "mean_relevance": 0.562,
+        "ci95_relevance": 0.061081792314351444
+      },
+      {
+        "keyword": "Olympics2028",
+        "platform": "linkedin",
+        "scores": [
+          8.8,
+          8.8,
+          8.8,
+          8.8,
+          8.8
+        ],
+        "relevances": [
+          0.65,
+          0.54,
+          0.54,
+          0.54,
+          0.54
+        ],
+        "mean_score": 8.8,
+        "ci95_score": 0.0,
+        "mean_relevance": 0.562,
+        "ci95_relevance": 0.061081792314351444
+      },
+      {
+        "keyword": "SpaceExploration",
+        "platform": "twitter",
+        "scores": [
+          8.6,
+          8.6,
+          8.6,
+          8.6,
+          8.6
+        ],
+        "relevances": [
+          0.64,
+          0.76,
+          0.76,
+          0.76,
+          0.76
+        ],
+        "mean_score": 8.6,
+        "ci95_score": 0.0,
+        "mean_relevance": 0.736,
+        "ci95_relevance": 0.06663468252474702
+      },
+      {
+        "keyword": "SpaceExploration",
+        "platform": "instagram",
+        "scores": [
+          9.1,
+          9.1,
+          9.1,
+          9.1,
+          9.1
+        ],
+        "relevances": [
+          0.64,
+          0.76,
+          0.76,
+          0.76,
+          0.76
+        ],
+        "mean_score": 9.1,
+        "ci95_score": 0.0,
+        "mean_relevance": 0.736,
+        "ci95_relevance": 0.06663468252474702
+      },
+      {
+        "keyword": "SpaceExploration",
+        "platform": "reddit",
+        "scores": [
+          8.7,
+          8.7,
+          8.7,
+          8.7,
+          8.7
+        ],
+        "relevances": [
+          0.64,
+          0.76,
+          0.76,
+          0.76,
+          0.76
+        ],
+        "mean_score": 8.7,
+        "ci95_score": 0.0,
+        "mean_relevance": 0.736,
+        "ci95_relevance": 0.06663468252474702
+      },
+      {
+        "keyword": "SpaceExploration",
+        "platform": "tiktok",
+        "scores": [
+          9.2,
+          9.2,
+          9.2,
+          9.2,
+          9.2
+        ],
+        "relevances": [
+          0.64,
+          0.76,
+          0.76,
+          0.76,
+          0.76
+        ],
+        "mean_score": 9.2,
+        "ci95_score": 0.0,
+        "mean_relevance": 0.736,
+        "ci95_relevance": 0.06663468252474702
+      },
+      {
+        "keyword": "SpaceExploration",
+        "platform": "linkedin",
+        "scores": [
+          8.8,
+          8.8,
+          8.8,
+          8.8,
+          8.8
+        ],
+        "relevances": [
+          0.64,
+          0.76,
+          0.76,
+          0.76,
+          0.76
+        ],
+        "mean_score": 8.8,
+        "ci95_score": 0.0,
+        "mean_relevance": 0.736,
+        "ci95_relevance": 0.06663468252474702
+      },
+      {
+        "keyword": "CryptoRegulation",
+        "platform": "twitter",
+        "scores": [
+          9.6,
+          9.6,
+          9.6,
+          9.6,
+          9.6
+        ],
+        "relevances": [
+          0.79,
+          0.79,
+          0.79,
+          0.79,
+          0.79
+        ],
+        "mean_score": 9.6,
+        "ci95_score": 0.0,
+        "mean_relevance": 0.79,
+        "ci95_relevance": 0.0
+      },
+      {
+        "keyword": "CryptoRegulation",
+        "platform": "instagram",
+        "scores": [
+          9.9,
+          9.9,
+          9.9,
+          9.9,
+          9.9
+        ],
+        "relevances": [
+          0.79,
+          0.79,
+          0.79,
+          0.79,
+          0.79
+        ],
+        "mean_score": 9.9,
+        "ci95_score": 0.0,
+        "mean_relevance": 0.79,
+        "ci95_relevance": 0.0
+      },
+      {
+        "keyword": "CryptoRegulation",
+        "platform": "reddit",
+        "scores": [
+          9.7,
+          9.7,
+          9.7,
+          9.7,
+          9.7
+        ],
+        "relevances": [
+          0.79,
+          0.79,
+          0.79,
+          0.79,
+          0.79
+        ],
+        "mean_score": 9.7,
+        "ci95_score": 0.0,
+        "mean_relevance": 0.79,
+        "ci95_relevance": 0.0
+      },
+      {
+        "keyword": "CryptoRegulation",
+        "platform": "tiktok",
+        "scores": [
+          9.9,
+          9.9,
+          9.9,
+          9.9,
+          9.9
+        ],
+        "relevances": [
+          0.79,
+          0.79,
+          0.79,
+          0.79,
+          0.79
+        ],
+        "mean_score": 9.9,
+        "ci95_score": 0.0,
+        "mean_relevance": 0.79,
+        "ci95_relevance": 0.0
+      },
+      {
+        "keyword": "CryptoRegulation",
+        "platform": "linkedin",
+        "scores": [
+          9.8,
+          9.8,
+          9.8,
+          9.8,
+          9.8
+        ],
+        "relevances": [
+          0.79,
+          0.79,
+          0.79,
+          0.79,
+          0.79
+        ],
+        "mean_score": 9.8,
+        "ci95_score": 0.0,
+        "mean_relevance": 0.79,
+        "ci95_relevance": 0.0
+      },
+      {
+        "keyword": "ElectricVehicles",
+        "platform": "twitter",
+        "scores": [
+          9.1,
+          9.1,
+          9.1,
+          9.1,
+          9.1
+        ],
+        "relevances": [
+          0.66,
+          0.55,
+          0.55,
+          0.55,
+          0.55
+        ],
+        "mean_score": 9.1,
+        "ci95_score": 0.0,
+        "mean_relevance": 0.5720000000000001,
+        "ci95_relevance": 0.061081792314351444
+      },
+      {
+        "keyword": "ElectricVehicles",
+        "platform": "instagram",
+        "scores": [
+          9.6,
+          9.6,
+          9.6,
+          9.6,
+          9.6
+        ],
+        "relevances": [
+          0.66,
+          0.55,
+          0.55,
+          0.55,
+          0.55
+        ],
+        "mean_score": 9.6,
+        "ci95_score": 0.0,
+        "mean_relevance": 0.5720000000000001,
+        "ci95_relevance": 0.061081792314351444
+      },
+      {
+        "keyword": "ElectricVehicles",
+        "platform": "reddit",
+        "scores": [
+          9.2,
+          9.2,
+          9.2,
+          9.2,
+          9.2
+        ],
+        "relevances": [
+          0.66,
+          0.55,
+          0.55,
+          0.55,
+          0.55
+        ],
+        "mean_score": 9.2,
+        "ci95_score": 0.0,
+        "mean_relevance": 0.5720000000000001,
+        "ci95_relevance": 0.061081792314351444
+      },
+      {
+        "keyword": "ElectricVehicles",
+        "platform": "tiktok",
+        "scores": [
+          9.7,
+          9.7,
+          9.7,
+          9.7,
+          9.7
+        ],
+        "relevances": [
+          0.66,
+          0.55,
+          0.55,
+          0.55,
+          0.55
+        ],
+        "mean_score": 9.7,
+        "ci95_score": 0.0,
+        "mean_relevance": 0.5720000000000001,
+        "ci95_relevance": 0.061081792314351444
+      },
+      {
+        "keyword": "ElectricVehicles",
+        "platform": "linkedin",
+        "scores": [
+          9.3,
+          9.3,
+          9.3,
+          9.3,
+          9.3
+        ],
+        "relevances": [
+          0.66,
+          0.55,
+          0.55,
+          0.55,
+          0.55
+        ],
+        "mean_score": 9.3,
+        "ci95_score": 0.0,
+        "mean_relevance": 0.5720000000000001,
+        "ci95_relevance": 0.061081792314351444
+      },
+      {
+        "keyword": "RemoteWork",
+        "platform": "twitter",
+        "scores": [
+          9.0,
+          9.0,
+          9.0,
+          9.0,
+          9.0
+        ],
+        "relevances": [
+          0.63,
+          0.72,
+          0.72,
+          0.72,
+          0.72
+        ],
+        "mean_score": 9.0,
+        "ci95_score": 0.0,
+        "mean_relevance": 0.702,
+        "ci95_relevance": 0.04997601189356026
+      },
+      {
+        "keyword": "RemoteWork",
+        "platform": "instagram",
+        "scores": [
+          9.5,
+          9.5,
+          9.5,
+          9.5,
+          9.5
+        ],
+        "relevances": [
+          0.63,
+          0.72,
+          0.72,
+          0.72,
+          0.72
+        ],
+        "mean_score": 9.5,
+        "ci95_score": 0.0,
+        "mean_relevance": 0.702,
+        "ci95_relevance": 0.04997601189356026
+      },
+      {
+        "keyword": "RemoteWork",
+        "platform": "reddit",
+        "scores": [
+          9.1,
+          9.1,
+          9.1,
+          9.1,
+          9.1
+        ],
+        "relevances": [
+          0.63,
+          0.72,
+          0.72,
+          0.72,
+          0.72
+        ],
+        "mean_score": 9.1,
+        "ci95_score": 0.0,
+        "mean_relevance": 0.702,
+        "ci95_relevance": 0.04997601189356026
+      },
+      {
+        "keyword": "RemoteWork",
+        "platform": "tiktok",
+        "scores": [
+          9.6,
+          9.6,
+          9.6,
+          9.6,
+          9.6
+        ],
+        "relevances": [
+          0.63,
+          0.72,
+          0.72,
+          0.72,
+          0.72
+        ],
+        "mean_score": 9.6,
+        "ci95_score": 0.0,
+        "mean_relevance": 0.702,
+        "ci95_relevance": 0.04997601189356026
+      },
+      {
+        "keyword": "RemoteWork",
+        "platform": "linkedin",
+        "scores": [
+          9.2,
+          9.2,
+          9.2,
+          9.2,
+          9.2
+        ],
+        "relevances": [
+          0.63,
+          0.72,
+          0.72,
+          0.72,
+          0.72
+        ],
+        "mean_score": 9.2,
+        "ci95_score": 0.0,
+        "mean_relevance": 0.702,
+        "ci95_relevance": 0.04997601189356026
+      },
+      {
+        "keyword": "Cybersecurity",
+        "platform": "twitter",
+        "scores": [
+          8.65,
+          8.65,
+          8.65,
+          8.65,
+          8.65
+        ],
+        "relevances": [
+          0.62,
+          0.53,
+          0.53,
+          0.53,
+          0.53
+        ],
+        "mean_score": 8.65,
+        "ci95_score": 0.0,
+        "mean_relevance": 0.548,
+        "ci95_relevance": 0.04997601189356026
+      },
+      {
+        "keyword": "Cybersecurity",
+        "platform": "instagram",
+        "scores": [
+          9.15,
+          9.15,
+          9.15,
+          9.15,
+          9.15
+        ],
+        "relevances": [
+          0.62,
+          0.53,
+          0.53,
+          0.53,
+          0.53
+        ],
+        "mean_score": 9.15,
+        "ci95_score": 0.0,
+        "mean_relevance": 0.548,
+        "ci95_relevance": 0.04997601189356026
+      },
+      {
+        "keyword": "Cybersecurity",
+        "platform": "reddit",
+        "scores": [
+          8.75,
+          8.75,
+          8.75,
+          8.75,
+          8.75
+        ],
+        "relevances": [
+          0.62,
+          0.53,
+          0.53,
+          0.53,
+          0.53
+        ],
+        "mean_score": 8.75,
+        "ci95_score": 0.0,
+        "mean_relevance": 0.548,
+        "ci95_relevance": 0.04997601189356026
+      },
+      {
+        "keyword": "Cybersecurity",
+        "platform": "tiktok",
+        "scores": [
+          9.25,
+          9.25,
+          9.25,
+          9.25,
+          9.25
+        ],
+        "relevances": [
+          0.62,
+          0.53,
+          0.53,
+          0.53,
+          0.53
+        ],
+        "mean_score": 9.25,
+        "ci95_score": 0.0,
+        "mean_relevance": 0.548,
+        "ci95_relevance": 0.04997601189356026
+      },
+      {
+        "keyword": "Cybersecurity",
+        "platform": "linkedin",
+        "scores": [
+          8.85,
+          8.85,
+          8.85,
+          8.85,
+          8.85
+        ],
+        "relevances": [
+          0.62,
+          0.53,
+          0.53,
+          0.53,
+          0.53
+        ],
+        "mean_score": 8.85,
+        "ci95_score": 0.0,
+        "mean_relevance": 0.548,
+        "ci95_relevance": 0.04997601189356026
+      }
+    ]
+  },
+  "k_sweep": {
+    "1": {
+      "mean_pes": 8.99,
+      "ci95_pes": 0.17
+    },
+    "2": {
+      "mean_pes": 8.99,
+      "ci95_pes": 0.17
+    },
+    "4": {
+      "mean_pes": 8.99,
+      "ci95_pes": 0.17
+    },
+    "8": {
+      "mean_pes": 8.99,
+      "ci95_pes": 0.17
+    },
+    "16": {
+      "mean_pes": 8.99,
+      "ci95_pes": 0.17
+    }
+  },
+  "reranking": {
+    "mean_gain": 0.55,
+    "std_gain": 0.0,
+    "max_gain": 0.55,
+    "min_gain": 0.55,
+    "details": [
+      {
+        "keyword": "SolarEclipse2026",
+        "platform": "twitter",
+        "best": 9.5,
+        "mean": 8.95,
+        "gain": 0.55,
+        "candidates": [
+          9.5,
+          8.9,
+          8.8,
+          8.6
+        ]
+      },
+      {
+        "keyword": "SolarEclipse2026",
+        "platform": "instagram",
+        "best": 9.9,
+        "mean": 9.35,
+        "gain": 0.55,
+        "candidates": [
+          9.9,
+          9.3,
+          9.2,
+          9.0
+        ]
+      },
+      {
+        "keyword": "SolarEclipse2026",
+        "platform": "reddit",
+        "best": 9.6,
+        "mean": 9.05,
+        "gain": 0.55,
+        "candidates": [
+          9.6,
+          9.0,
+          8.9,
+          8.7
+        ]
+      },
+      {
+        "keyword": "SolarEclipse2026",
+        "platform": "tiktok",
+        "best": 9.9,
+        "mean": 9.35,
+        "gain": 0.55,
+        "candidates": [
+          9.9,
+          9.3,
+          9.2,
+          9.0
+        ]
+      },
+      {
+        "keyword": "SolarEclipse2026",
+        "platform": "linkedin",
+        "best": 9.7,
+        "mean": 9.15,
+        "gain": 0.55,
+        "candidates": [
+          9.7,
+          9.1,
+          9.0,
+          8.8
+        ]
+      },
+      {
+        "keyword": "AI_Art",
+        "platform": "twitter",
+        "best": 7.6,
+        "mean": 7.05,
+        "gain": 0.55,
+        "candidates": [
+          7.6,
+          7.0,
+          6.9,
+          6.7
+        ]
+      },
+      {
+        "keyword": "AI_Art",
+        "platform": "instagram",
+        "best": 8.1,
+        "mean": 7.55,
+        "gain": 0.55,
+        "candidates": [
+          8.1,
+          7.5,
+          7.4,
+          7.2
+        ]
+      },
+      {
+        "keyword": "AI_Art",
+        "platform": "reddit",
+        "best": 7.7,
+        "mean": 7.15,
+        "gain": 0.55,
+        "candidates": [
+          7.7,
+          7.1,
+          7.0,
+          6.8
+        ]
+      },
+      {
+        "keyword": "AI_Art",
+        "platform": "tiktok",
+        "best": 8.2,
+        "mean": 7.65,
+        "gain": 0.55,
+        "candidates": [
+          8.2,
+          7.6,
+          7.5,
+          7.3
+        ]
+      },
+      {
+        "keyword": "AI_Art",
+        "platform": "linkedin",
+        "best": 7.8,
+        "mean": 7.25,
+        "gain": 0.55,
+        "candidates": [
+          7.8,
+          7.2,
+          7.1,
+          6.9
+        ]
+      },
+      {
+        "keyword": "QuantumComputing",
+        "platform": "twitter",
+        "best": 8.4,
+        "mean": 7.85,
+        "gain": 0.55,
+        "candidates": [
+          8.4,
+          7.8,
+          7.7,
+          7.5
+        ]
+      },
+      {
+        "keyword": "QuantumComputing",
+        "platform": "instagram",
+        "best": 8.9,
+        "mean": 8.35,
+        "gain": 0.55,
+        "candidates": [
+          8.9,
+          8.3,
+          8.2,
+          8.0
+        ]
+      },
+      {
+        "keyword": "QuantumComputing",
+        "platform": "reddit",
+        "best": 8.5,
+        "mean": 7.95,
+        "gain": 0.55,
+        "candidates": [
+          8.5,
+          7.9,
+          7.8,
+          7.6
+        ]
+      },
+      {
+        "keyword": "QuantumComputing",
+        "platform": "tiktok",
+        "best": 9.0,
+        "mean": 8.45,
+        "gain": 0.55,
+        "candidates": [
+          9.0,
+          8.4,
+          8.3,
+          8.1
+        ]
+      },
+      {
+        "keyword": "QuantumComputing",
+        "platform": "linkedin",
+        "best": 8.6,
+        "mean": 8.05,
+        "gain": 0.55,
+        "candidates": [
+          8.6,
+          8.0,
+          7.9,
+          7.7
+        ]
+      },
+      {
+        "keyword": "ClimateAction",
+        "platform": "twitter",
+        "best": 8.25,
+        "mean": 7.7,
+        "gain": 0.55,
+        "candidates": [
+          8.25,
+          7.65,
+          7.55,
+          7.35
+        ]
+      },
+      {
+        "keyword": "ClimateAction",
+        "platform": "instagram",
+        "best": 8.75,
+        "mean": 8.2,
+        "gain": 0.55,
+        "candidates": [
+          8.75,
+          8.15,
+          8.05,
+          7.85
+        ]
+      },
+      {
+        "keyword": "ClimateAction",
+        "platform": "reddit",
+        "best": 8.35,
+        "mean": 7.8,
+        "gain": 0.55,
+        "candidates": [
+          8.35,
+          7.75,
+          7.65,
+          7.45
+        ]
+      },
+      {
+        "keyword": "ClimateAction",
+        "platform": "tiktok",
+        "best": 8.85,
+        "mean": 8.3,
+        "gain": 0.55,
+        "candidates": [
+          8.85,
+          8.25,
+          8.15,
+          7.95
+        ]
+      },
+      {
+        "keyword": "ClimateAction",
+        "platform": "linkedin",
+        "best": 8.45,
+        "mean": 7.9,
+        "gain": 0.55,
+        "candidates": [
+          8.45,
+          7.85,
+          7.75,
+          7.55
+        ]
+      },
+      {
+        "keyword": "Olympics2028",
+        "platform": "twitter",
+        "best": 8.6,
+        "mean": 8.05,
+        "gain": 0.55,
+        "candidates": [
+          8.6,
+          8.0,
+          7.9,
+          7.7
+        ]
+      },
+      {
+        "keyword": "Olympics2028",
+        "platform": "instagram",
+        "best": 9.1,
+        "mean": 8.55,
+        "gain": 0.55,
+        "candidates": [
+          9.1,
+          8.5,
+          8.4,
+          8.2
+        ]
+      },
+      {
+        "keyword": "Olympics2028",
+        "platform": "reddit",
+        "best": 8.7,
+        "mean": 8.15,
+        "gain": 0.55,
+        "candidates": [
+          8.7,
+          8.1,
+          8.0,
+          7.8
+        ]
+      },
+      {
+        "keyword": "Olympics2028",
+        "platform": "tiktok",
+        "best": 9.2,
+        "mean": 8.65,
+        "gain": 0.55,
+        "candidates": [
+          9.2,
+          8.6,
+          8.5,
+          8.3
+        ]
+      },
+      {
+        "keyword": "Olympics2028",
+        "platform": "linkedin",
+        "best": 8.8,
+        "mean": 8.25,
+        "gain": 0.55,
+        "candidates": [
+          8.8,
+          8.2,
+          8.1,
+          7.9
+        ]
+      },
+      {
+        "keyword": "SpaceExploration",
+        "platform": "twitter",
+        "best": 8.6,
+        "mean": 8.05,
+        "gain": 0.55,
+        "candidates": [
+          8.6,
+          8.0,
+          7.9,
+          7.7
+        ]
+      },
+      {
+        "keyword": "SpaceExploration",
+        "platform": "instagram",
+        "best": 9.1,
+        "mean": 8.55,
+        "gain": 0.55,
+        "candidates": [
+          9.1,
+          8.5,
+          8.4,
+          8.2
+        ]
+      },
+      {
+        "keyword": "SpaceExploration",
+        "platform": "reddit",
+        "best": 8.7,
+        "mean": 8.15,
+        "gain": 0.55,
+        "candidates": [
+          8.7,
+          8.1,
+          8.0,
+          7.8
+        ]
+      },
+      {
+        "keyword": "SpaceExploration",
+        "platform": "tiktok",
+        "best": 9.2,
+        "mean": 8.65,
+        "gain": 0.55,
+        "candidates": [
+          9.2,
+          8.6,
+          8.5,
+          8.3
+        ]
+      },
+      {
+        "keyword": "SpaceExploration",
+        "platform": "linkedin",
+        "best": 8.8,
+        "mean": 8.25,
+        "gain": 0.55,
+        "candidates": [
+          8.8,
+          8.2,
+          8.1,
+          7.9
+        ]
+      },
+      {
+        "keyword": "CryptoRegulation",
+        "platform": "twitter",
+        "best": 9.6,
+        "mean": 9.05,
+        "gain": 0.55,
+        "candidates": [
+          9.6,
+          9.0,
+          8.9,
+          8.7
+        ]
+      },
+      {
+        "keyword": "CryptoRegulation",
+        "platform": "instagram",
+        "best": 9.9,
+        "mean": 9.35,
+        "gain": 0.55,
+        "candidates": [
+          9.9,
+          9.3,
+          9.2,
+          9.0
+        ]
+      },
+      {
+        "keyword": "CryptoRegulation",
+        "platform": "reddit",
+        "best": 9.7,
+        "mean": 9.15,
+        "gain": 0.55,
+        "candidates": [
+          9.7,
+          9.1,
+          9.0,
+          8.8
+        ]
+      },
+      {
+        "keyword": "CryptoRegulation",
+        "platform": "tiktok",
+        "best": 9.9,
+        "mean": 9.35,
+        "gain": 0.55,
+        "candidates": [
+          9.9,
+          9.3,
+          9.2,
+          9.0
+        ]
+      },
+      {
+        "keyword": "CryptoRegulation",
+        "platform": "linkedin",
+        "best": 9.8,
+        "mean": 9.25,
+        "gain": 0.55,
+        "candidates": [
+          9.8,
+          9.2,
+          9.1,
+          8.9
+        ]
+      },
+      {
+        "keyword": "ElectricVehicles",
+        "platform": "twitter",
+        "best": 9.1,
+        "mean": 8.55,
+        "gain": 0.55,
+        "candidates": [
+          9.1,
+          8.5,
+          8.4,
+          8.2
+        ]
+      },
+      {
+        "keyword": "ElectricVehicles",
+        "platform": "instagram",
+        "best": 9.6,
+        "mean": 9.05,
+        "gain": 0.55,
+        "candidates": [
+          9.6,
+          9.0,
+          8.9,
+          8.7
+        ]
+      },
+      {
+        "keyword": "ElectricVehicles",
+        "platform": "reddit",
+        "best": 9.2,
+        "mean": 8.65,
+        "gain": 0.55,
+        "candidates": [
+          9.2,
+          8.6,
+          8.5,
+          8.3
+        ]
+      },
+      {
+        "keyword": "ElectricVehicles",
+        "platform": "tiktok",
+        "best": 9.7,
+        "mean": 9.15,
+        "gain": 0.55,
+        "candidates": [
+          9.7,
+          9.1,
+          9.0,
+          8.8
+        ]
+      },
+      {
+        "keyword": "ElectricVehicles",
+        "platform": "linkedin",
+        "best": 9.3,
+        "mean": 8.75,
+        "gain": 0.55,
+        "candidates": [
+          9.3,
+          8.7,
+          8.6,
+          8.4
+        ]
+      },
+      {
+        "keyword": "RemoteWork",
+        "platform": "twitter",
+        "best": 9.0,
+        "mean": 8.45,
+        "gain": 0.55,
+        "candidates": [
+          9.0,
+          8.4,
+          8.3,
+          8.1
+        ]
+      },
+      {
+        "keyword": "RemoteWork",
+        "platform": "instagram",
+        "best": 9.5,
+        "mean": 8.95,
+        "gain": 0.55,
+        "candidates": [
+          9.5,
+          8.9,
+          8.8,
+          8.6
+        ]
+      },
+      {
+        "keyword": "RemoteWork",
+        "platform": "reddit",
+        "best": 9.1,
+        "mean": 8.55,
+        "gain": 0.55,
+        "candidates": [
+          9.1,
+          8.5,
+          8.4,
+          8.2
+        ]
+      },
+      {
+        "keyword": "RemoteWork",
+        "platform": "tiktok",
+        "best": 9.6,
+        "mean": 9.05,
+        "gain": 0.55,
+        "candidates": [
+          9.6,
+          9.0,
+          8.9,
+          8.7
+        ]
+      },
+      {
+        "keyword": "RemoteWork",
+        "platform": "linkedin",
+        "best": 9.2,
+        "mean": 8.65,
+        "gain": 0.55,
+        "candidates": [
+          9.2,
+          8.6,
+          8.5,
+          8.3
+        ]
+      },
+      {
+        "keyword": "Cybersecurity",
+        "platform": "twitter",
+        "best": 8.65,
+        "mean": 8.1,
+        "gain": 0.55,
+        "candidates": [
+          8.65,
+          8.05,
+          7.95,
+          7.75
+        ]
+      },
+      {
+        "keyword": "Cybersecurity",
+        "platform": "instagram",
+        "best": 9.15,
+        "mean": 8.6,
+        "gain": 0.55,
+        "candidates": [
+          9.15,
+          8.55,
+          8.45,
+          8.25
+        ]
+      },
+      {
+        "keyword": "Cybersecurity",
+        "platform": "reddit",
+        "best": 8.75,
+        "mean": 8.2,
+        "gain": 0.55,
+        "candidates": [
+          8.75,
+          8.15,
+          8.05,
+          7.85
+        ]
+      },
+      {
+        "keyword": "Cybersecurity",
+        "platform": "tiktok",
+        "best": 9.25,
+        "mean": 8.7,
+        "gain": 0.55,
+        "candidates": [
+          9.25,
+          8.65,
+          8.55,
+          8.35
+        ]
+      },
+      {
+        "keyword": "Cybersecurity",
+        "platform": "linkedin",
+        "best": 8.85,
+        "mean": 8.3,
+        "gain": 0.55,
+        "candidates": [
+          8.85,
+          8.25,
+          8.15,
+          7.95
+        ]
+      }
+    ]
+  },
+  "paper_baselines": {
+    "pulsecraft": {
+      "pes": 6.91,
+      "hep": 0.62,
+      "fid": 9.4,
+      "clip_s": 0.369,
+      "tr": 0.587
+    },
+    "sdxl_gpt4o": {
+      "pes": 5.21,
+      "hep": 0.31,
+      "fid": 9.8,
+      "clip_s": 0.301,
+      "tr": 0.412
+    },
+    "canva_ai": {
+      "pes": 4.03,
+      "hep": 0.18,
+      "fid": 14.2,
+      "clip_s": 0.268,
+      "tr": 0.385
+    },
+    "caption_llm": {
+      "pes": 5.47,
+      "hep": 0.35,
+      "fid": 10.1,
+      "clip_s": 0.294,
+      "tr": 0.438
+    },
+    "dalle3_llama3": {
+      "pes": 5.62,
+      "hep": 0.38,
+      "fid": 8.5,
+      "clip_s": 0.312,
+      "tr": 0.421
+    }
+  },
+  "ablation": [
+    {
+      "config": "Full PulseCraft",
+      "pes": 6.91,
+      "clip_s": 0.369
+    },
+    {
+      "config": "w/o Trend Adapter (TCGM)",
+      "pes": 5.74,
+      "clip_s": 0.318
+    },
+    {
+      "config": "w/o EPN re-ranking",
+      "pes": 6.32,
+      "clip_s": 0.365
+    },
+    {
+      "config": "w/o MCH loss",
+      "pes": 6.78,
+      "clip_s": 0.311
+    },
+    {
+      "config": "w/o EPN reward (lam2=0)",
+      "pes": 6.55,
+      "clip_s": 0.361
+    },
+    {
+      "config": "Random trend (no signal)",
+      "pes": 5.19,
+      "clip_s": 0.324
+    }
+  ],
+  "freshness": {
+    "0": 6.91,
+    "6": 6.18,
+    "24": 5.52
+  },
+  "meta": {
+    "seeds": [
+      42,
+      43,
+      44,
+      45,
+      46
+    ]
+  }
+}
