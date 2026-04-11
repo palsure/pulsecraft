@@ -28,8 +28,6 @@ pulsecraft/
 └── README.md               This file
 ```
 
-> The paper LaTeX source is maintained in a [separate repository](https://github.com/palsure/pulsecraft-paper).
-
 ---
 
 ## Architecture
